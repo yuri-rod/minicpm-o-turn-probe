@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import unittest
 
-from score import score
+from score import paired, score
 
 
 RESULTS = Path(__file__).parent / "results"
@@ -31,3 +31,14 @@ class ScoreTests(unittest.TestCase):
         data["cases"][1]["request_sha256"] = "0" * 64
         with self.assertRaisesRegex(ValueError, "Request mismatch"):
             score(data)
+
+    def test_paired_controls(self):
+        metal, hybrid = [json.loads((RESULTS / f"{run}.json").read_text()) for run in ("metal-2", "hybrid-1")]
+        diff = paired(metal, hybrid)
+        self.assertEqual(set(diff["prefill_ms"]["per_case_ms"]), {"panel_rb", "single_rb", "panel_br", "single_br"})
+        self.assertEqual(diff["prefill_ms"]["median_delta_ms"], 50.51)
+        with self.assertRaisesRegex(ValueError, "Metal run"):
+            paired(hybrid, metal)
+        hybrid["cases"][-1]["reply"] += "."
+        with self.assertRaisesRegex(ValueError, "responses differ"):
+            paired(metal, hybrid)

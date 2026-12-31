@@ -76,3 +76,12 @@ Four fresh workers ran the original suite in the following order. The suffixes i
 | 4 | [Metal](results/metal-3.json) | 437.54 | 464.99 | 61.28 |
 
 The mixed suite ran during other work. Use those two records for response comparisons only.
+
+For an exploratory paired comparison, use the four single-image and panel controls. The script requires identical correct replies and matching inputs. It returns hybrid minus Metal in milliseconds for each case and the median of those paired differences.
+
+```sh
+python score.py --paired results/metal-2.json results/hybrid-1.json
+python score.py --paired results/metal-3.json results/hybrid-2.json
+```
+
+Median prefill differences were +50.51 ms and +26.37 ms. Median client differences were +77.47 ms and -2.00 ms. Prefill includes prompt processing beyond the vision encoder. These four controls were selected after inspecting the responses.
