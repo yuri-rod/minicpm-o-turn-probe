@@ -95,9 +95,15 @@ The follow-up ran the basic suite in fresh processes, with one warmup and nine s
 | 1 | [Metal](results/screened-metal-q1-1.json) | 136.01 | 345.43 | 356.95 | 49.80 | 31.29 | 0.00 |
 | 2 | [Hybrid](results/screened-hybrid-q2-1.json) | 164.91 | 370.81 | 383.81 | 41.91 | 25.96 | 1.10 |
 | 3 | [Hybrid](results/screened-hybrid-q3-1.json) | 165.44 | 371.82 | 382.64 | 44.19 | 25.46 | 1.10 |
+| 4 | [Metal](results/screened-metal-q4-2.json) | 139.66 | 338.45 | 359.30 | 44.26 | 30.40 | 0.00 |
 
 Each column shows the median within a run. Power covers the whole machine. These short samples cannot establish energy per request or how this tradeoff changes on larger images.
 
-The second Metal run could not be measured during an idle interval. Only the first pair is complete.
+After the third run, background video work delayed the final measurement by about five minutes. One attempt failed the activity check. The next passed. Both pairs favored Metal for engine time. Hybrid showed lower whole-chip power in both pairs, with just 0.07 W separating the second pair. With only two runs per mode, the size of any power benefit remains uncertain.
 
-On the four matching controls in the first pair, the median hybrid increase was 28.62 ms in prefill, 0.61 ms in generation and 28.94 ms at the client. Each statistic is the median of per-case differences. Recompute them with `python score.py --paired results/screened-metal-q1-1.json results/screened-hybrid-q2-1.json`.
+On four matching controls per pair, the median hybrid increases were 28.62 and 28.90 ms in prefill, 0.61 and 1.27 ms in generation, and 28.94 and 25.87 ms at the client. Each statistic is a median of per-case differences. The client includes more than engine time. One second-pair request finished 69.85 ms earlier at the hybrid client despite taking 33.59 ms longer inside the engine.
+
+```sh
+python score.py --paired results/screened-metal-q1-1.json results/screened-hybrid-q2-1.json
+python score.py --paired results/screened-metal-q4-2.json results/screened-hybrid-q3-1.json
+```
