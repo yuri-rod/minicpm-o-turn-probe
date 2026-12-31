@@ -85,3 +85,19 @@ python score.py --paired results/metal-3.json results/hybrid-2.json
 ```
 
 Median prefill differences were +50.51 ms and +26.37 ms. Median client differences were +77.47 ms and -2.00 ms. Prefill includes prompt processing beyond the vision encoder. These four controls were selected after inspecting the responses.
+
+### Background activity checks
+
+The follow-up ran the basic suite in fresh processes, with one warmup and nine scored turns each. Every included process scored 5/9. Before starting, the launcher required five consecutive idle checks, one second apart. It sampled other processes about twice per second during the run and checked the supervisor records afterward. It excluded runs with concurrent supervised work, detected media workers or another process at 100% CPU or more. Sampling can miss short overlaps.
+
+| Order | Run | Prefill (ms) | Engine (ms) | Client (ms) | Chip (W) | GPU (W) | ANE (W) |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | [Metal](results/screened-metal-q1-1.json) | 136.01 | 345.43 | 356.95 | 49.80 | 31.29 | 0.00 |
+| 2 | [Hybrid](results/screened-hybrid-q2-1.json) | 164.91 | 370.81 | 383.81 | 41.91 | 25.96 | 1.10 |
+| 3 | [Hybrid](results/screened-hybrid-q3-1.json) | 165.44 | 371.82 | 382.64 | 44.19 | 25.46 | 1.10 |
+
+Each column shows the median within a run. Power covers the whole machine. These short samples cannot establish energy per request or how this tradeoff changes on larger images.
+
+The second Metal run could not be measured during an idle interval. Only the first pair is complete.
+
+On the four matching controls in the first pair, the median hybrid increase was 28.62 ms in prefill, 0.61 ms in generation and 28.94 ms at the client. Each statistic is the median of per-case differences. Recompute them with `python score.py --paired results/screened-metal-q1-1.json results/screened-hybrid-q2-1.json`.
