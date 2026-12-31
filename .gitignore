@@ -1,0 +1,9 @@
+/*
+!/.gitignore
+!/README.md
+!/probe.py
+!/test_probe.py
+!/results/
+/results/*
+!/results/hybrid.json
+!/results/metal.json

@@ -1,0 +1,34 @@
+# MiniCPM-o 5.5 turn-based input probe
+
+Two solid colors and a one-word instruction expose two ways a turn can lose information. This is an independent client for the OpenBMB demo gateway. It creates its own JPEGs in memory. There are no input media files.
+
+| Request | Expected | Metal and hybrid observations |
+| --- | --- | --- |
+| User text alone | MAPLE | MAPLE |
+| Red image plus the same user text | MAPLE | Description of a red image without the code |
+| Red image, instruction in system role | MAPLE | MAPLE inside model_answer tags |
+| Separate red then blue images | RED BLUE | BLUE BLUE |
+| Separate blue then red images | BLUE RED | RED RED |
+| One image, red on the left | RED BLUE | RED BLUE |
+| One image, blue on the left | BLUE RED | BLUE RED |
+
+Both single-color checks passed. The two-image cases returned vision_slices 1. That field alone cannot establish what the model saw. Reversing the images changed the repeated color, and the single-image controls preserved both colors.
+
+## Run locally
+
+Use Python 3.12, libjpeg-turbo's cjpeg and websockets 17.4. Start the [OpenBMB demo](https://github.com/OpenBMB/MiniCPM-o-Demo/tree/696cd1f522389a6a0789eb4cea4daf018a527756) with the [C++ engine](https://github.com/OpenBMB/llama.cpp-omni/tree/b615cabab0615dc8b2a3efdc798f4d094a2420ad) and the [Q4_K_M model](https://huggingface.co/openbmb/MiniCPM-o-5_5-gguf/tree/002d2dcc2976b2a8619b6ee9d8fd6e9898a9557b). Use a dedicated idle worker. Each request starts a new turn-based session with TTS off. The client does not launch or reconfigure the server backend.
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install websockets==17.4
+.venv/bin/python -m unittest -v
+.venv/bin/python probe.py --mode hybrid --gateway 8066 --worker 22465 --output local-hybrid.json
+```
+
+To compare, restart the server with Metal vision, then run the same command with `--mode metal --output local-metal.json`. Mode labels the record. Set it to match the actual server. The recorded runs used ports 18066 and 22466, context 16384, 99 requested GPU layers, seed 123, temperature 0, one image slice per image and a 28-token answer limit. The server used OMNI_O5_VPM_FLASH_ATTN=0. Hybrid mode used the 448 px Core ML vision encoder with CPU and Neural Engine scheduling. The language model stayed on Metal in both runs.
+
+## Measurements
+
+[Metal results](results/metal.json) and [hybrid results](results/hybrid.json) contain all ten responses per run. Each starts with a warmup excluded from medians and scores. The scorer keeps sequences of English letters and compares their uppercase order. Consequently the wrapped MAPLE is counted as a format failure. The two modes each scored 5 of 9 under this rule. These controls test request handling. They are too small to rank model quality.
+
+The optional `--monitor` flag samples macmon on Apple Silicon every 400 ms. Chip, GPU and ANE power are whole-machine medians in watts. GPU memory is the peak sampled system value in bytes. Engine RSS is sampled separately if PROBE_ENGINE_PID is provided. RSS excludes part of the GPU allocation. Another workload overlapped the initial Metal trial on the M5 Pro. These telemetry values cannot establish an energy advantage for either backend. Hardware placement cannot be inferred from the mode label alone.

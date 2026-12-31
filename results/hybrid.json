@@ -1,0 +1,158 @@
+{
+  "mode": "hybrid",
+  "model": "MiniCPM-o-5.5",
+  "config": {
+    "mode": "turn_based",
+    "use_tts": false,
+    "config": {
+      "temperature": 0,
+      "seed": 123
+    }
+  },
+  "cases": [
+    {
+      "case": "warmup",
+      "request_sha256": "b0627670c04ca0ca6882bc888cb0ce1dc47e1c6a16257e401bbc43afcb7d67c5",
+      "expected": "RED",
+      "reply": "RED",
+      "correct": true,
+      "client_ms": 1571.24,
+      "vision_slices": 1,
+      "kv_cache_length": 104,
+      "prefill_ms": 188.7315,
+      "generate_ms": 201.026167,
+      "wall_clock_ms": 389.896333
+    },
+    {
+      "case": "text",
+      "request_sha256": "7278377df52afd002722ef541935eded2b0abb85c139df4344f35418658d6da3",
+      "expected": "MAPLE",
+      "reply": "MAPLE",
+      "correct": true,
+      "client_ms": 402.13,
+      "vision_slices": null,
+      "kv_cache_length": 45,
+      "prefill_ms": 74.005959,
+      "generate_ms": 216.064417,
+      "wall_clock_ms": 290.074417
+    },
+    {
+      "case": "image_text",
+      "request_sha256": "040e24a78da10ba1078807c4b582d8cc27e77f70873ccae865fe359d9d327a5a",
+      "expected": "MAPLE",
+      "reply": "您好！您上传的图片是纯红色的，没有任何其他内容。如果您有任何问题或需要帮助，请随时告诉我！",
+      "correct": false,
+      "client_ms": 651.16,
+      "vision_slices": 1,
+      "kv_cache_length": 125,
+      "prefill_ms": 161.379292,
+      "generate_ms": 479.608334,
+      "wall_clock_ms": 641.101709
+    },
+    {
+      "case": "image_system",
+      "request_sha256": "e16d7c14b06e731249f89b27d61b3ad3addb1751dcfd6281a0e01e395b1d448a",
+      "expected": "MAPLE",
+      "reply": "<model_answer>MAPLE</model_answer>",
+      "correct": false,
+      "client_ms": 463.24,
+      "vision_slices": 1,
+      "kv_cache_length": 107,
+      "prefill_ms": 152.026666,
+      "generate_ms": 301.628667,
+      "wall_clock_ms": 453.766166
+    },
+    {
+      "case": "two_rb",
+      "request_sha256": "115f15e5ab7510b311e45a513e4f21dbf65f2117e652e2fc87a060da847920ab",
+      "expected": "RED BLUE",
+      "reply": "Blue Blue",
+      "correct": false,
+      "client_ms": 380.33,
+      "vision_slices": 1,
+      "kv_cache_length": 109,
+      "prefill_ms": 169.629292,
+      "generate_ms": 200.978208,
+      "wall_clock_ms": 370.772833
+    },
+    {
+      "case": "panel_rb",
+      "request_sha256": "efd9f416fe2f788a5cee8a0e67590e314d11a62e50faa8a1b8c24bc73a639b56",
+      "expected": "RED BLUE",
+      "reply": "Red Blue",
+      "correct": true,
+      "client_ms": 377.54,
+      "vision_slices": 1,
+      "kv_cache_length": 111,
+      "prefill_ms": 164.152458,
+      "generate_ms": 202.880625,
+      "wall_clock_ms": 367.181084
+    },
+    {
+      "case": "single_rb",
+      "request_sha256": "b0627670c04ca0ca6882bc888cb0ce1dc47e1c6a16257e401bbc43afcb7d67c5",
+      "expected": "RED",
+      "reply": "RED",
+      "correct": true,
+      "client_ms": 363.35,
+      "vision_slices": 1,
+      "kv_cache_length": 104,
+      "prefill_ms": 163.176916,
+      "generate_ms": 190.23275,
+      "wall_clock_ms": 353.509709
+    },
+    {
+      "case": "two_br",
+      "request_sha256": "de0159660e43bbc6486ab655ec4e8fa146212d8f1aa839d0f52bfb799af73d47",
+      "expected": "BLUE RED",
+      "reply": "Red Red",
+      "correct": false,
+      "client_ms": 382.02,
+      "vision_slices": 1,
+      "kv_cache_length": 109,
+      "prefill_ms": 169.567333,
+      "generate_ms": 202.732209,
+      "wall_clock_ms": 372.474333
+    },
+    {
+      "case": "panel_br",
+      "request_sha256": "2dc15244a4be478ed9ac50e6448b1e7c3ffe2cd02e10226de538e2cbf1c0bfc2",
+      "expected": "BLUE RED",
+      "reply": "Blue Red",
+      "correct": true,
+      "client_ms": 384.34,
+      "vision_slices": 1,
+      "kv_cache_length": 111,
+      "prefill_ms": 163.504833,
+      "generate_ms": 210.521125,
+      "wall_clock_ms": 374.165542
+    },
+    {
+      "case": "single_br",
+      "request_sha256": "3e49f5182a6ce8de5850fda0dfeb009de5c2627cacb65a0698116abf01d1c84b",
+      "expected": "BLUE",
+      "reply": "BLUE",
+      "correct": true,
+      "client_ms": 471.17,
+      "vision_slices": 1,
+      "kv_cache_length": 104,
+      "prefill_ms": 165.937083,
+      "generate_ms": 191.857167,
+      "wall_clock_ms": 357.897666
+    }
+  ],
+  "samples": 9,
+  "correct": 5,
+  "median_ms": {
+    "prefill_ms": 163.5,
+    "wall_clock_ms": 370.77,
+    "client_ms": 384.34
+  },
+  "machine": {
+    "chip_power": 37.6913,
+    "ane_power": 1.1041,
+    "gpu_power": 24.7493,
+    "gpu_mem_in_use": 23633035264,
+    "engine_rss_bytes": 22681878528
+  }
+}
