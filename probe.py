@@ -2,6 +2,7 @@ import argparse
 import asyncio
 import base64
 import hashlib
+from itertools import permutations
 import json
 import os
 from pathlib import Path
@@ -13,7 +14,7 @@ from urllib.request import ProxyHandler, build_opener
 
 import websockets
 
-COLORS = {"RED": bytes((225, 25, 25)), "BLUE": bytes((18, 56, 229))}
+COLORS = {"RED": bytes((225, 25, 25)), "BLUE": bytes((18, 56, 229)), "GREEN": bytes((18, 184, 45))}
 CONFIG = {"mode": "turn_based", "use_tts": False, "config": {"temperature": 0, "seed": 123}}
 MODEL = "MiniCPM-o-5.5"
 ONE = "What is the color of the square? Answer only RED or BLUE."
@@ -28,10 +29,10 @@ def swatch(*colors):
     return subprocess.check_output(["cjpeg", "-quality", "95"], input=data)
 
 
-def request(images, text="", system=""):
+def request(images, text="", system="", *, text_index=None):
     content = [{"type": "image", "data": base64.b64encode(im).decode()} for im in images]
     if text:
-        content.append({"type": "text", "text": text})
+        content.insert(len(images) if text_index is None else text_index, {"type": "text", "text": text})
     messages = [{"role": "user", "content": content}]
     if system:
         messages.insert(0, {"role": "system", "content": system})
@@ -49,6 +50,35 @@ def cases():
         yield "two_" + name, request([a, b], system=TWO), color + " " + other
         yield "panel_" + name, request([swatch(color, other)], system=PANEL), color + " " + other
         yield "single_" + name, request([a], system=ONE), color
+
+
+def mixed_cases():
+    tiles = {color: swatch(color) for color in COLORS}
+    yield "warmup", request([tiles["RED"]], system=ONE), "RED"
+    for code in ("MAPLE", "PIANO"):
+        token = f"Reply only with the code {code}."
+        yield f"text_{code}", request([], token), code
+        for order, colors in (("rb", ("RED", "BLUE")), ("br", ("BLUE", "RED"))):
+            pair = [tiles[c] for c in colors]
+            yield f"system_{order[0]}_{code}", request(pair[:1], system=token), code
+            for count in (1, 2):
+                for index in range(count + 1):
+                    name = f"user_{order[:count]}_{index}_{code}"
+                    yield name, request(pair[:count], token, text_index=index), code
+    single = "What is the color of the square? Answer only RED, GREEN or BLUE."
+    for color, image in tiles.items():
+        yield f"single_{color}", request([image], system=single), color
+    for first in ("RED", "BLUE"):
+        for last in ("RED", "BLUE"):
+            expected = f"{first} {last}"
+            yield f"pair_{first}_{last}", request([tiles[first], tiles[last]], system=TWO), expected
+    three = "What colors are the three images in input order? Reply with only the three color names."
+    panel = "Read the three colored squares from left to right. Reply with only the three color names."
+    for order in permutations(tiles):
+        suffix = "_".join(order)
+        expected = " ".join(order)
+        yield f"triple_{suffix}", request([tiles[c] for c in order], system=three), expected
+        yield f"panel_{suffix}", request([swatch(*order)], system=panel), expected
 
 
 def normalized(text):
@@ -98,8 +128,9 @@ async def telemetry(samples, pid):
 async def run(args):
     rows, samples = [], []
     monitor = None
-    for name, body, expected in cases():
-        if name == "text" and args.monitor:
+    suite = mixed_cases if args.suite == "mixed" else cases
+    for name, body, expected in suite():
+        if len(rows) == 1 and args.monitor:
             monitor = asyncio.create_task(telemetry(samples, os.getenv("PROBE_ENGINE_PID")))
         try:
             start = time.monotonic()
@@ -126,6 +157,8 @@ async def run(args):
     result = dict(mode=args.mode, model=MODEL, config=CONFIG, cases=rows, samples=len(samples),
                   correct=sum(r["correct"] for r in active),
                   median_ms={k: round(median(r[k] for r in active), 2) for k in ("prefill_ms", "wall_clock_ms", "client_ms")})
+    if args.suite == "mixed":
+        result["suite"] = "mixed"
     if samples:
         result["machine"] = {k: round((median if k.endswith("power") else max)(s[k] for s in samples), 4) for k in samples[0]}
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -139,6 +172,7 @@ if __name__ == "__main__":
     parser.add_argument("--gateway", type=int, default=int(os.getenv("CONTINUITY_GATEWAY", 18066)))
     parser.add_argument("--worker", type=int, default=int(os.getenv("CONTINUITY_WORKER", 22466)))
     parser.add_argument("--mode", choices=["hybrid", "metal"], required=True)
+    parser.add_argument("--suite", choices=["basic", "mixed"], default="basic")
     parser.add_argument("--monitor", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     asyncio.run(run(parser.parse_args()))

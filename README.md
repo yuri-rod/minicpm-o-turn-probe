@@ -32,3 +32,14 @@ To compare, restart the server with Metal vision, then run the same command with
 [Metal results](results/metal.json) and [hybrid results](results/hybrid.json) contain all ten responses per run. Each starts with a warmup excluded from medians and scores. The scorer keeps sequences of English letters and compares their uppercase order. Consequently the wrapped MAPLE is counted as a format failure. The two modes each scored 5 of 9 under this rule. These controls test request handling. They are too small to rank model quality.
 
 The optional `--monitor` flag samples macmon on Apple Silicon every 400 ms. Chip, GPU and ANE power are whole-machine medians in watts. GPU memory is the peak sampled system value in bytes. Engine RSS is sampled separately if PROBE_ENGINE_PID is provided. RSS excludes part of the GPU allocation. Another workload overlapped the initial Metal trial on the M5 Pro. These telemetry values cannot establish an energy advantage for either backend. Hardware placement cannot be inferred from the mode label alone.
+
+## Mixed input regression
+
+Add `--suite mixed` and choose a separate output file, such as `--output local-mixed-hybrid.json`. The default suite is unchanged. Each mode gets one warmup followed by 45 independent turns.
+
+* Two text-only controls ask for MAPLE or PIANO. Four controls place those instructions in the system role alongside one red or blue user image.
+* Twenty turns put a user instruction in each possible position among one or two images, with both starting colors and both codes. The index in `user_rb_1_MAPLE` is the number of images preceding the text.
+* Three single colors and four ordered red/blue pairs check color recognition and repetition. Two of those pairs contain identical images.
+* Twelve turns compare all six permutations of red, blue and green as separate images and as one horizontal panel. The panel prompt names the reading direction.
+
+The same scoring rule applies to both suites. Check for the requested code separately when a response contains extra text or tags. Keep timings from the two suites separate because the workloads differ.
