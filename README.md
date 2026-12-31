@@ -43,3 +43,36 @@ Add `--suite mixed` and choose a separate output file, such as `--output local-m
 * Twelve turns compare all six permutations of red, blue and green as separate images and as one horizontal panel. The panel prompt names the reading direction.
 
 The same scoring rule applies to both suites. Check for the requested code separately when a response contains extra text or tags. Keep timings from the two suites separate because the workloads differ.
+
+### Recorded responses
+
+[Metal](results/mixed-metal.json) and [hybrid](results/mixed-hybrid.json) each include every response. The table counts exact matches after normalization.
+
+| Input | Metal | Hybrid |
+| --- | ---: | ---: |
+| Text alone | 2/2 | 2/2 |
+| Code in system role plus one user image | 1/4 | 2/4 |
+| Code in user role mixed with images | 0/20 | 0/20 |
+| Single image, color question | 3/3 | 3/3 |
+| Two separate images | 2/4 | 2/4 |
+| Three separate images | 0/6 | 0/6 |
+| One panel of three squares | 6/6 | 6/6 |
+
+In both modes, 3 of 4 system-role replies included the code somewhere. None of the 20 mixed user replies included it. Changing where the text appeared made no difference.
+
+All two-image replies repeated the last color, so the only passes were the two identical pairs. For three images, Metal repeated the last color in 6/6 turns and hybrid in 4/6. The two remaining hybrid replies both said Red Green Blue for inputs ending in red. Every three-image turn reported one vision slice. The panel control changes the layout and the instruction as well as the number of images.
+
+Use `python score.py results/*.json` to recreate each request locally, check its SHA-256, recompute scores and verify warmup-excluded timing medians. The recorded JPEGs used libjpeg-turbo 3.2.2. Differences in JPEG bytes may change hashes. The checks need no server.
+
+### Repeated basic runs
+
+Four fresh workers ran the original suite in the following order. The suffixes identify runs within each backend. Each worker answered 5 of 9 correctly. No other supervised GPU job overlapped these runs. Background work outside the supervisor was possible. Timing and whole-chip power varied across repeats, and the faster backend changed between the two pairs.
+
+| Order | Record | Engine median (ms) | Client median (ms) | Chip median (W) |
+| ---: | --- | ---: | ---: | ---: |
+| 1 | [Metal](results/metal-2.json) | 349.73 | 372.56 | 49.30 |
+| 2 | [Hybrid](results/hybrid-1.json) | 426.46 | 448.16 | 86.25 |
+| 3 | [Hybrid](results/hybrid-2.json) | 418.97 | 444.63 | 88.76 |
+| 4 | [Metal](results/metal-3.json) | 437.54 | 464.99 | 61.28 |
+
+The mixed suite ran during other work. Use those two records for response comparisons only.

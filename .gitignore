@@ -7,3 +7,11 @@
 /results/*
 !/results/hybrid.json
 !/results/metal.json
+!/score.py
+!/test_score.py
+!/results/mixed-metal.json
+!/results/mixed-hybrid.json
+!/results/metal-2.json
+!/results/hybrid-1.json
+!/results/hybrid-2.json
+!/results/metal-3.json
