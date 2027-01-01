@@ -193,4 +193,4 @@ The [Metal measurements](results/ordered/metal.json) compare two ways of submitt
 
 Alternate which path goes first, starting with the control for warmup. turn_ms covers system prefill through decode. submit_ms stops when the last call returns and can exclude queued work. context_and_turn_ms includes context creation. None of these measures gateway latency.
 
-The archived gateway and direct joint control each scored 14/45 on Metal. Ordered input scored 41/45, including all 20 mixed user requests and all ten multi-image requests. Three system-only requests missed the exact code and one unchanged panel control misidentified green as yellow. These synthetic controls test whether the model can access the inputs.
+**The first Metal result is withdrawn.** The runner returned a reply despite three failed llama_decode calls during turn 75. The first hybrid run stopped on a Metal command buffer error. No totals from these runs are valid for comparison.

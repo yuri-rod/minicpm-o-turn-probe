@@ -11,6 +11,8 @@ REVISION = "b615cabab0615dc8b2a3efdc798f4d094a2420ad"
 
 
 def check(data, baseline):
+    if data.get("accepted") is False:
+        raise ValueError("Excluded run")
     if (data["model"], data["revision"], data["mode"], data["config"]) != (
             MODEL, REVISION, baseline["mode"], CONFIG):
         raise ValueError("Unexpected configuration")

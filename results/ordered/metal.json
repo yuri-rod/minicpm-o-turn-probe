@@ -1349,5 +1349,7 @@
       "submit_ms": 362.432417,
       "turn_ms": 849.7515
     }
-  ]
+  ],
+  "accepted": false,
+  "reason": "Engine log reported three failed llama_decode calls during turn 75. Exclude this entire run."
 }

@@ -16,6 +16,10 @@ class OrderedResultTests(unittest.TestCase):
             with self.subTest(mode=path.stem):
                 baseline = json.loads((folder / f"mixed-{path.stem}.json").read_text())
                 data = json.loads(path.read_text())
+                if data.get("accepted") is False:
+                    with self.assertRaisesRegex(ValueError, "Excluded"):
+                        check(data, baseline)
+                    continue
                 groups = check(data, baseline)
                 for counts in groups.values():
                     self.assertEqual(sum(row["turns"] for row in counts.values()), 45)
