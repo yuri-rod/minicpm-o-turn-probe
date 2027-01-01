@@ -127,3 +127,16 @@ At 4,096 and 8,192 context tokens, the runtime allocated 80 and 160 MiB for the 
 Two profiles use a separate build of [OpenBMB 708c31d](https://github.com/OpenBMB/llama.cpp-omni/commit/708c31d78781122beb479906427fca6a6781583c). That revision guards the merger mask lookup when vision Flash Attention is enabled. Build the same llama-omni-server target with GGML_METAL and ENABLE_COREML enabled. Use `OMNI_O5_VPM_FLASH_ATTN=0` for flash-off and `OMNI_O5_VPM_FLASH_ATTN=1` for flash-on. Check the vision flash line in the server log. Language model Flash Attention remains automatic. Only compare on and off within this revision.
 
 The fixed build completed all ten scored turns in each mode. Median engine latency was 335.90 ms with vision Flash Attention off and 335.63 ms with it on. Client medians were 346.04 and 358.66 ms respectively. The Metal vision compute buffer was 2,380.63 MiB in both logs. These short runs show the crash is resolved for this workload. They give no speed or memory reason to change the installed build. A first launch that coincided with Metal shader compilation was excluded before comparison.
+
+### Starting directly in turn-based mode
+
+The original setup initialized duplex speech and then switched to a text-only response. The engine loaded the LLM twice. Matching the startup mode to the first session reduced this to one load. Both paths still initialize the audio input encoder. All four confirmation workers returned 10/10. This is a startup improvement. Warm vision medians in the same pairs differed by less than 2 ms.
+
+| Vision | Speech at startup | Ready (s) | First request (ms) | Warm vision median (ms) |
+| --- | --- | ---: | ---: | ---: |
+| Metal | On | 2.882 | 1907.62 | 346.90 |
+| Metal | Off | 2.362 | 378.31 | 344.99 |
+| Core ML | On | 2.545 | 1475.25 | 377.89 |
+| Core ML | Off | 2.125 | 423.36 | 377.60 |
+
+The Metal confirmation reversed the initial order. The hybrid comparison used a single pair. The first request is timed separately from worker startup. These are fresh processes on a running system with cached weights.
