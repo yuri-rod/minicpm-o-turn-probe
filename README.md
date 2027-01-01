@@ -183,3 +183,14 @@ Load ends at worker registration. First measures a separate warmup request. Visi
 ### Mixed-input regression check
 
 The original nine scored cases ran again with speech synthesis and duplex mode off at startup. [Metal](results/startup-metal.json) and [Core ML vision](results/startup-hybrid.json) each loaded the LLM once and scored 5/9. Request hashes and per-case scores matched the original runs. Both workers omitted the user code on the image-plus-text turn, returned the system code wrapped in tags and repeated the last color for both two-image orders. Both combined panels passed. The startup change leaves these failures unresolved.
+
+## Ordered prefill experiment
+
+The [Metal measurements](results/ordered/metal.json) compare two ways of submitting the same 45 synthetic requests plus a warmup directly to libomni at `b615cab`. This bypasses the gateway. To reproduce the comparison, use the same model and sampling flags as above, including `--temp 0 --seed 123`. Load the weights once with omni_models_load, create a fresh omni_init_from_models context per turn and use the server's no-TTS system template with the original roles. Set n_parallel to 1. Send stream_prefill at index 0 with the system template. Start user inputs at index 1.
+
+* The joint control sends a single stream_prefill with the last still and any user text together.
+* The ordered path walks the original user content array. Send one stream_prefill per item with either a JPEG path or the original text. Increment the index for each item. Keep one slice per JPEG. Both paths call stream_decode once with a 28-token limit.
+
+Alternate which path goes first, starting with the control for warmup. turn_ms covers system prefill through decode. submit_ms stops when the last call returns and can exclude queued work. context_and_turn_ms includes context creation. None of these measures gateway latency.
+
+The archived gateway and direct joint control each scored 14/45 on Metal. Ordered input scored 41/45, including all 20 mixed user requests and all ten multi-image requests. Three system-only requests missed the exact code and one unchanged panel control misidentified green as yellow. These synthetic controls test whether the model can access the inputs.

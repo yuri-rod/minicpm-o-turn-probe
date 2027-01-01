@@ -27,3 +27,7 @@
 !/report_tuning.py
 !/results/startup-metal.json
 !/results/startup-hybrid.json
+!/report_ordered.py
+!/test_report_ordered.py
+!/results/ordered/
+!/results/ordered/metal.json
