@@ -21,6 +21,7 @@ profiles = {
     "original": replace(base, speech_start=True),
     "vision": base,
     "hybrid": replace(base, mode="hybrid"),
+    "original-hybrid": replace(base, mode="hybrid", speech_start=True),
     **{f"threads-{n}": replace(base, threads=n) for n in (6, 8, 12)},
     **{f"context-{n}": replace(base, context=n) for n in (4096, 8192)},
     **{f"batch-{n}": replace(base, batch=n) for n in (512, 1024)},
