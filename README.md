@@ -144,3 +144,38 @@ The Metal confirmation reversed the initial order. The hybrid comparison used a 
 ### Batch sizes
 
 The engine confirmed 512, 1,024 and 2,048 logical batch sizes. Vision medians were 344.52, 347.02 and 342.41 ms. The recall prompt took 1205.36, 1200.92 and 1192.53 ms. The final LLM context reported a physical microbatch of 128 for every requested value (128, 256 or 512). The three microbatch rows repeat the same effective configuration. The original logical batch remains 2,048.
+
+### KV cache
+
+At 16,384 tokens, the engine allocated 320 MiB for F16, 170 MiB for Q8_0 and 90 MiB for Q4_0. Median vision latency was 342, 365 and 364 ms respectively. The quantized caches saved up to 230 MiB and both were slower in this pass. Keep F16. These settings change the key and value cache only. The model weights stayed the same.
+
+### M5 Pro results
+
+The Mac has 18 CPU cores, 20 GPU cores and 64 GiB of unified memory. Across 20 accepted starts, the workers passed all 200 scored synthetic turns. The same ten turns repeat on each start. The separate mixed-input probe covers failure cases outside this workload.
+
+For short image requests, Metal had the lower warm client median in the confirmation runs (345 vs 378 ms). With Core ML vision, peak sampled system GPU memory was 3.35 GiB lower (21.83 vs 25.18 GiB). Both used Metal for the LLM. GPU allocation alone doesn't tell us how much unified memory the full pipeline saved.
+
+Load ends at worker registration. First measures a separate warmup request. Vision is the median of eight warm client timings. Recall is one text request. Tokens/s uses the 62 visible tokens in the copying task. Chip power is the median for the whole chip. GPU memory is the highest system sample during scored turns. Each row links to its measurements.
+
+| Run | Load s | First ms | Vision ms | Recall ms | Tokens/s | Chip W | GPU GiB | Score |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [batch-1024](results/tuning/batch-1024.json) | 2.36 | 390 | 347 | 1201 | 64.1 | 47.5 | 25.18 | 10/10 |
+| [batch-512](results/tuning/batch-512.json) | 2.37 | 385 | 345 | 1205 | 64.28 | 49.7 | 25.18 | 10/10 |
+| [context-4096](results/tuning/context-4096.json) | 2.34 | 381 | 343 | 1196 | 64.11 | 46.7 | 24.96 | 10/10 |
+| [context-8192](results/tuning/context-8192.json) | 2.35 | 379 | 344 | 1199 | 63.44 | 50.6 | 25.03 | 10/10 |
+| [flash-off](results/tuning/flash-off.json) | 2.44 | 374 | 346 | 1197 | 64.56 | 45.8 | 25.26 | 10/10 |
+| [flash-on](results/tuning/flash-on.json) | 2.44 | 378 | 359 | 1195 | 64.01 | 46.5 | 25.18 | 10/10 |
+| [hybrid-confirm](results/tuning/hybrid-confirm.json) | 2.12 | 423 | 378 | 1202 | 64.51 | 44.1 | 21.83 | 10/10 |
+| [hybrid](results/tuning/hybrid.json) | 2.19 | 424 | 376 | 1201 | 63.17 | 44.6 | 21.79 | 10/10 |
+| [micro-128](results/tuning/micro-128.json) | 2.36 | 381 | 344 | 1198 | 63.92 | 49.2 | 25.14 | 10/10 |
+| [micro-256](results/tuning/micro-256.json) | 2.37 | 382 | 343 | 1195 | 64.17 | 49.6 | 25.14 | 10/10 |
+| [original-confirm](results/tuning/original-confirm.json) | 2.88 | 1908 | 347 | 1195 | 64.34 | 46.9 | 25.18 | 10/10 |
+| [original-hybrid-confirm](results/tuning/original-hybrid-confirm.json) | 2.54 | 1475 | 378 | 1203 | 64.58 | 44.0 | 21.83 | 10/10 |
+| [original](results/tuning/original.json) | 3.04 | 1902 | 347 | 1191 | 64.19 | 45.8 | 25.19 | 10/10 |
+| [q4_0](results/tuning/q4_0.json) | 2.35 | 650 | 364 | 1218 | 62.26 | 48.7 | 24.92 | 10/10 |
+| [q8_0](results/tuning/q8_0.json) | 2.36 | 680 | 365 | 1220 | 61.83 | 47.3 | 25.00 | 10/10 |
+| [threads-12](results/tuning/threads-12.json) | 2.35 | 379 | 344 | 1191 | 63.02 | 50.1 | 25.15 | 10/10 |
+| [threads-6](results/tuning/threads-6.json) | 2.36 | 383 | 342 | 1194 | 63.29 | 45.9 | 25.30 | 10/10 |
+| [threads-8](results/tuning/threads-8.json) | 2.35 | 378 | 344 | 1193 | 64.32 | 49.1 | 25.15 | 10/10 |
+| [vision-confirm](results/tuning/vision-confirm.json) | 2.36 | 378 | 345 | 1197 | 64.36 | 48.4 | 25.18 | 10/10 |
+| [vision](results/tuning/vision.json) | 2.30 | 383 | 342 | 1193 | 64.91 | 47.1 | 25.19 | 10/10 |
