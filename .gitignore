@@ -24,3 +24,4 @@
 !/test_tuning.py
 !/results/tuning/
 !/results/tuning/*.json
+!/report_tuning.py

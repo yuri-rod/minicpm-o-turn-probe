@@ -1,0 +1,269 @@
+{
+  "name": "threads-6",
+  "requested": {
+    "mode": "metal",
+    "threads": 6,
+    "context": 16384,
+    "batch": 2048,
+    "microbatch": 512,
+    "cache": "f16",
+    "speech_start": false
+  },
+  "observed": {
+    "n_ctx": 16384,
+    "n_batch": 2048,
+    "n_ubatch": 128,
+    "kv": [
+      "f16",
+      "f16"
+    ],
+    "llm_loads": 1,
+    "tts_loaded": false,
+    "audio_encoder": true,
+    "vision": "metal"
+  },
+  "startup_s": 2.36,
+  "results": {
+    "model": "MiniCPM-o-5.5",
+    "config": {
+      "mode": "turn_based",
+      "use_tts": false,
+      "config": {
+        "temperature": 0,
+        "seed": 123
+      }
+    },
+    "turns": [
+      {
+        "name": "warmup",
+        "sha256": "efd9f416fe2f788a5cee8a0e67590e314d11a62e50faa8a1b8c24bc73a639b56",
+        "expected": "RED BLUE",
+        "reply": "Red Blue",
+        "client_ms": 383.42,
+        "wall_clock_ms": 357.768292,
+        "prefill_ms": 154.514667,
+        "generate_ms": 203.137708,
+        "kv_cache_length": 111
+      },
+      {
+        "name": "panel_rb_1",
+        "sha256": "efd9f416fe2f788a5cee8a0e67590e314d11a62e50faa8a1b8c24bc73a639b56",
+        "expected": "RED BLUE",
+        "reply": "Red Blue",
+        "client_ms": 459.8,
+        "wall_clock_ms": 348.111708,
+        "prefill_ms": 147.456375,
+        "generate_ms": 200.516375,
+        "kv_cache_length": 111
+      },
+      {
+        "name": "single_rb_1",
+        "sha256": "b0627670c04ca0ca6882bc888cb0ce1dc47e1c6a16257e401bbc43afcb7d67c5",
+        "expected": "RED",
+        "reply": "RED",
+        "client_ms": 328.51,
+        "wall_clock_ms": 318.6085,
+        "prefill_ms": 133.842209,
+        "generate_ms": 184.664625,
+        "kv_cache_length": 104
+      },
+      {
+        "name": "panel_br_1",
+        "sha256": "2dc15244a4be478ed9ac50e6448b1e7c3ffe2cd02e10226de538e2cbf1c0bfc2",
+        "expected": "BLUE RED",
+        "reply": "Blue Red",
+        "client_ms": 366.34,
+        "wall_clock_ms": 356.59725,
+        "prefill_ms": 156.346417,
+        "generate_ms": 200.11,
+        "kv_cache_length": 111
+      },
+      {
+        "name": "single_br_1",
+        "sha256": "3e49f5182a6ce8de5850fda0dfeb009de5c2627cacb65a0698116abf01d1c84b",
+        "expected": "BLUE",
+        "reply": "BLUE",
+        "client_ms": 328.21,
+        "wall_clock_ms": 318.244917,
+        "prefill_ms": 134.572959,
+        "generate_ms": 183.534625,
+        "kv_cache_length": 104
+      },
+      {
+        "name": "panel_rb_2",
+        "sha256": "efd9f416fe2f788a5cee8a0e67590e314d11a62e50faa8a1b8c24bc73a639b56",
+        "expected": "RED BLUE",
+        "reply": "Red Blue",
+        "client_ms": 464.61,
+        "wall_clock_ms": 351.160167,
+        "prefill_ms": 149.97,
+        "generate_ms": 200.9845,
+        "kv_cache_length": 111
+      },
+      {
+        "name": "single_rb_2",
+        "sha256": "b0627670c04ca0ca6882bc888cb0ce1dc47e1c6a16257e401bbc43afcb7d67c5",
+        "expected": "RED",
+        "reply": "RED",
+        "client_ms": 326.51,
+        "wall_clock_ms": 317.0515,
+        "prefill_ms": 132.944375,
+        "generate_ms": 184.01675,
+        "kv_cache_length": 104
+      },
+      {
+        "name": "panel_br_2",
+        "sha256": "2dc15244a4be478ed9ac50e6448b1e7c3ffe2cd02e10226de538e2cbf1c0bfc2",
+        "expected": "BLUE RED",
+        "reply": "Blue Red",
+        "client_ms": 355.9,
+        "wall_clock_ms": 346.3725,
+        "prefill_ms": 146.796667,
+        "generate_ms": 199.4425,
+        "kv_cache_length": 111
+      },
+      {
+        "name": "single_br_2",
+        "sha256": "3e49f5182a6ce8de5850fda0dfeb009de5c2627cacb65a0698116abf01d1c84b",
+        "expected": "BLUE",
+        "reply": "BLUE",
+        "client_ms": 325.31,
+        "wall_clock_ms": 315.792667,
+        "prefill_ms": 133.778166,
+        "generate_ms": 181.928,
+        "kv_cache_length": 104
+      },
+      {
+        "name": "long",
+        "sha256": "5865c08533c1d87e0b3d68aac56f84bd7175c9c1e10b966ae5e76da031d5388e",
+        "expected": "MAPLE",
+        "reply": "MAPLE",
+        "client_ms": 1194.22,
+        "wall_clock_ms": 1080.634792,
+        "prefill_ms": 76.464042,
+        "generate_ms": 1004.16,
+        "kv_cache_length": 1206
+      },
+      {
+        "name": "sequence",
+        "sha256": "0ce586e0f4201b3c970ed2d12671175026c02445a98e74dc9f1747d6dcac97c3",
+        "expected": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24",
+        "reply": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24",
+        "client_ms": 1065.4,
+        "wall_clock_ms": 1056.037209,
+        "prefill_ms": 76.342167,
+        "generate_ms": 979.69025,
+        "kv_cache_length": 171
+      }
+    ],
+    "telemetry": [
+      {
+        "chip_power": 39.949944,
+        "ane_power": 0.000361,
+        "gpu_power": 28.967302,
+        "gpu_mem_in_use": 27005616128,
+        "engine_rss_bytes": 23837278208
+      },
+      {
+        "chip_power": 45.941067,
+        "ane_power": 0.167621,
+        "gpu_power": 33.738342,
+        "gpu_mem_in_use": 27006468096,
+        "engine_rss_bytes": 23837753344
+      },
+      {
+        "chip_power": 45.151783,
+        "ane_power": 9.6e-05,
+        "gpu_power": 33.404541,
+        "gpu_mem_in_use": 27006468096,
+        "engine_rss_bytes": 23837966336
+      },
+      {
+        "chip_power": 33.270317,
+        "ane_power": 9.7e-05,
+        "gpu_power": 23.923933,
+        "gpu_mem_in_use": 27049197568,
+        "engine_rss_bytes": 23838031872
+      },
+      {
+        "chip_power": 45.823631,
+        "ane_power": 9.6e-05,
+        "gpu_power": 34.109577,
+        "gpu_mem_in_use": 27049000960,
+        "engine_rss_bytes": 23838294016
+      },
+      {
+        "chip_power": 54.824894,
+        "ane_power": 9.6e-05,
+        "gpu_power": 33.790485,
+        "gpu_mem_in_use": 27048804352,
+        "engine_rss_bytes": 23838441472
+      },
+      {
+        "chip_power": 52.383266,
+        "ane_power": 9.4e-05,
+        "gpu_power": 32.296043,
+        "gpu_mem_in_use": 27006074880,
+        "engine_rss_bytes": 23838539776
+      },
+      {
+        "chip_power": 39.337151,
+        "ane_power": 9.6e-05,
+        "gpu_power": 24.148426,
+        "gpu_mem_in_use": 27005075456,
+        "engine_rss_bytes": 23840686080
+      },
+      {
+        "chip_power": 54.814114,
+        "ane_power": 9.7e-05,
+        "gpu_power": 34.687492,
+        "gpu_mem_in_use": 27170947072,
+        "engine_rss_bytes": 23840964608
+      },
+      {
+        "chip_power": 52.519314,
+        "ane_power": 9.6e-05,
+        "gpu_power": 34.118828,
+        "gpu_mem_in_use": 27170308096,
+        "engine_rss_bytes": 23841177600
+      },
+      {
+        "chip_power": 51.875782,
+        "ane_power": 9.6e-05,
+        "gpu_power": 30.114965,
+        "gpu_mem_in_use": 27170963456,
+        "engine_rss_bytes": 23841390592
+      },
+      {
+        "chip_power": 45.607666,
+        "ane_power": 9.7e-05,
+        "gpu_power": 21.382433,
+        "gpu_mem_in_use": 27004960768,
+        "engine_rss_bytes": 23841619968
+      }
+    ],
+    "summary": {
+      "correct": 10,
+      "vision_correct": 8,
+      "long_correct": true,
+      "sequence_correct": true,
+      "long_kv": 1206,
+      "long_client_ms": 1194.22,
+      "visible_tokens_s": 63.29,
+      "vision_ms": {
+        "client_ms": 342.2,
+        "wall_clock_ms": 332.49,
+        "prefill_ms": 140.68,
+        "generate_ms": 192.05
+      },
+      "samples": 12,
+      "machine": {
+        "chip_power": 45.8823,
+        "ane_power": 0.0001,
+        "gpu_power": 32.8503,
+        "gpu_mem_in_use": 27170963456,
+        "engine_rss_bytes": 23841619968
+      }
+    }
+  }
+}

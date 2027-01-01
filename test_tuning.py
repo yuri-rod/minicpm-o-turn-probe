@@ -1,4 +1,8 @@
+import json
+from pathlib import Path
 import unittest
+
+from report_tuning import check
 
 from tuning import SEQUENCE, digest, matches, summarize, workload
 
@@ -26,3 +30,11 @@ class TuningTests(unittest.TestCase):
         self.assertIsNone(summarize(rows, samples)["visible_tokens_s"])
         with self.assertRaises(ValueError):
             summarize(rows[1:], samples)
+
+    def test_accepted_measurements(self):
+        folder = Path(__file__).parent / "results/tuning"
+        self.assertTrue((folder / "vision.json").is_file())
+        for path in folder.glob("*.json"):
+            if path.name != "pilot.json":
+                with self.subTest(path=path.name):
+                    check(json.loads(path.read_text()))
