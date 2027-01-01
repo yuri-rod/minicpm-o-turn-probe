@@ -19,7 +19,7 @@
     ],
     "llm_loads": 1,
     "tts_loaded": false,
-    "audio_encoder": false,
+    "audio_encoder": true,
     "vision": "hybrid"
   },
   "startup_s": 2.125,
