@@ -198,3 +198,12 @@ Alternate which path goes first, starting with the control for warmup. turn_ms c
 For the rerun, initialize prefill_done to false before the first prefill of each new native context. The runner checks the engine log for failed evaluations, incomplete image counts and any prefill completion logged after decode started. Its raw logs stay local. The offline verifier checks the archived request hashes, item types in submission order and scores against the original suite.
 
 The [Core ML vision rerun](results/ordered/hybrid.json) completed 92 decodes including warmups. The archived gateway and joint control scored 15/45 each. Ordered prefill scored 43/45, including all 20 mixed user questions, four pairs and six triples. Both misses were system-only instructions. Check with `python report_ordered.py results --mode hybrid`.
+
+The replacement [Metal run](results/ordered/metal.json) completed 92 decodes, with vision Flash Attention off. In each backend's rerun, all 116 JPEG digests matched the filenames in the engine log in order. The two warmups per backend count toward decodes only. Use `python report_ordered.py results` to recompute the comparison.
+
+| Backend | Archived gateway | Joint control | Ordered |
+| --- | ---: | ---: | ---: |
+| Metal | 14/45 | 14/45 | 42/45 |
+| Core ML vision | 15/45 | 15/45 | 43/45 |
+
+Across both backends the ordered path recovered the requested word on all 40 mixed user turns and the color sequence on all 20 separate-image turns. All five remaining misses were system-only code instructions paired with an image. The word requests can be answered without interpreting the colors. The sequence requests use a system instruction. These scores establish input handling on the specified tests. They don't establish general visual reasoning accuracy.
