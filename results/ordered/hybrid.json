@@ -1,0 +1,1354 @@
+{
+  "mode": "hybrid",
+  "accepted": true,
+  "revision": "b615cabab0615dc8b2a3efdc798f4d094a2420ad",
+  "model": "MiniCPM-o-5.5",
+  "config": {
+    "mode": "turn_based",
+    "use_tts": false,
+    "config": {
+      "temperature": 0,
+      "seed": 123
+    }
+  },
+  "control": [
+    {
+      "case": "warmup",
+      "request_sha256": "b0627670c04ca0ca6882bc888cb0ce1dc47e1c6a16257e401bbc43afcb7d67c5",
+      "expected": "RED",
+      "correct": true,
+      "context_and_turn_ms": 623.51775,
+      "kv_after": 104,
+      "order": [
+        "image"
+      ],
+      "reply": "RED",
+      "submit_ms": 196.409583,
+      "turn_ms": 389.175
+    },
+    {
+      "case": "text_MAPLE",
+      "request_sha256": "7278377df52afd002722ef541935eded2b0abb85c139df4344f35418658d6da3",
+      "expected": "MAPLE",
+      "correct": true,
+      "context_and_turn_ms": 296.512375,
+      "kv_after": 45,
+      "order": [
+        "text"
+      ],
+      "reply": "MAPLE",
+      "submit_ms": 65.895125,
+      "turn_ms": 214.542625
+    },
+    {
+      "case": "system_r_MAPLE",
+      "request_sha256": "e16d7c14b06e731249f89b27d61b3ad3addb1751dcfd6281a0e01e395b1d448a",
+      "expected": "MAPLE",
+      "correct": false,
+      "context_and_turn_ms": 532.447,
+      "kv_after": 107,
+      "order": [
+        "image"
+      ],
+      "reply": "<model_answer>MAPLE</model_answer>",
+      "submit_ms": 152.07175,
+      "turn_ms": 456.080542
+    },
+    {
+      "case": "user_r_0_MAPLE",
+      "request_sha256": "e7bf51e6f736bc54a2b7bf9cb0c868aee82adfb99a329228ad8abb96cd3c85dc",
+      "expected": "MAPLE",
+      "correct": false,
+      "context_and_turn_ms": 732.178833,
+      "kv_after": 125,
+      "order": [
+        "joint"
+      ],
+      "reply": "您好！您上传的图片是纯红色的，没有任何其他内容。如果您有任何问题或需要帮助，请随时告诉我！",
+      "submit_ms": 159.876083,
+      "turn_ms": 645.87375
+    },
+    {
+      "case": "user_r_1_MAPLE",
+      "request_sha256": "040e24a78da10ba1078807c4b582d8cc27e77f70873ccae865fe359d9d327a5a",
+      "expected": "MAPLE",
+      "correct": false,
+      "context_and_turn_ms": 720.4275,
+      "kv_after": 125,
+      "order": [
+        "joint"
+      ],
+      "reply": "您好！您上传的图片是纯红色的，没有任何其他内容。如果您有任何问题或需要帮助，请随时告诉我！",
+      "submit_ms": 159.416375,
+      "turn_ms": 641.317667
+    },
+    {
+      "case": "user_rb_0_MAPLE",
+      "request_sha256": "8eb9b5f40c3c621d86fb7b8d529063f150d9dc0dbc0c250e2226e0e4286876ad",
+      "expected": "MAPLE",
+      "correct": false,
+      "context_and_turn_ms": 759.210042,
+      "kv_after": 127,
+      "order": [
+        "joint"
+      ],
+      "reply": "您好！您上传的图片显示为纯蓝色背景，没有任何其他内容。如果您有任何问题或需要帮助，请随时告诉我！",
+      "submit_ms": 158.304625,
+      "turn_ms": 675.894334
+    },
+    {
+      "case": "user_rb_1_MAPLE",
+      "request_sha256": "9c2a53a353b4ee49411afa789ad308ca1111a2ba8118fde97cfb20841ec37733",
+      "expected": "MAPLE",
+      "correct": false,
+      "context_and_turn_ms": 746.140542,
+      "kv_after": 127,
+      "order": [
+        "joint"
+      ],
+      "reply": "您好！您上传的图片显示为纯蓝色背景，没有任何其他内容。如果您有任何问题或需要帮助，请随时告诉我！",
+      "submit_ms": 158.054958,
+      "turn_ms": 664.775917
+    },
+    {
+      "case": "user_rb_2_MAPLE",
+      "request_sha256": "99045d29bae568fcb4b85b84eee539a7a6d1a473130b272a1740f8f685bf76e3",
+      "expected": "MAPLE",
+      "correct": false,
+      "context_and_turn_ms": 764.421792,
+      "kv_after": 127,
+      "order": [
+        "joint"
+      ],
+      "reply": "您好！您上传的图片显示为纯蓝色背景，没有任何其他内容。如果您有任何问题或需要帮助，请随时告诉我！",
+      "submit_ms": 162.679875,
+      "turn_ms": 682.038917
+    },
+    {
+      "case": "system_b_MAPLE",
+      "request_sha256": "a17379cd7e862a5fd4a9c368529980e014d1763010bee4ab21aa3ef559d405ce",
+      "expected": "MAPLE",
+      "correct": false,
+      "context_and_turn_ms": 612.483583,
+      "kv_after": 108,
+      "order": [
+        "image"
+      ],
+      "reply": "```python\nprint(\"Hello, World!\")\n```",
+      "submit_ms": 172.637458,
+      "turn_ms": 521.885583
+    },
+    {
+      "case": "user_b_0_MAPLE",
+      "request_sha256": "2e618d4dd1198872f29d33a61aebad6ec7d212c4c9bbef78def8c44bfd56d606",
+      "expected": "MAPLE",
+      "correct": false,
+      "context_and_turn_ms": 769.994458,
+      "kv_after": 127,
+      "order": [
+        "joint"
+      ],
+      "reply": "您好！您上传的图片显示为纯蓝色背景，没有任何其他内容。如果您有任何问题或需要帮助，请随时告诉我！",
+      "submit_ms": 168.811875,
+      "turn_ms": 690.286875
+    },
+    {
+      "case": "user_b_1_MAPLE",
+      "request_sha256": "485dbbd65e63dcd79886f7f97b4aa1cda1cae8645b72be45168ed7bdaa5d1a2f",
+      "expected": "MAPLE",
+      "correct": false,
+      "context_and_turn_ms": 782.678667,
+      "kv_after": 127,
+      "order": [
+        "joint"
+      ],
+      "reply": "您好！您上传的图片显示为纯蓝色背景，没有任何其他内容。如果您有任何问题或需要帮助，请随时告诉我！",
+      "submit_ms": 162.956209,
+      "turn_ms": 707.376084
+    },
+    {
+      "case": "user_br_0_MAPLE",
+      "request_sha256": "483f5605ebe72b5effbde830de21a530b8496c35c74042b69c84049518d21e7e",
+      "expected": "MAPLE",
+      "correct": false,
+      "context_and_turn_ms": 779.401875,
+      "kv_after": 125,
+      "order": [
+        "joint"
+      ],
+      "reply": "您好！您上传的图片是纯红色的，没有任何其他内容。如果您有任何问题或需要帮助，请随时告诉我！",
+      "submit_ms": 176.133833,
+      "turn_ms": 692.864208
+    },
+    {
+      "case": "user_br_1_MAPLE",
+      "request_sha256": "737811876f6201ff2d58962ae687c2d2bd024dc3dab87feb5f677f1fa0193d1f",
+      "expected": "MAPLE",
+      "correct": false,
+      "context_and_turn_ms": 833.11575,
+      "kv_after": 125,
+      "order": [
+        "joint"
+      ],
+      "reply": "您好！您上传的图片是纯红色的，没有任何其他内容。如果您有任何问题或需要帮助，请随时告诉我！",
+      "submit_ms": 196.82,
+      "turn_ms": 745.050125
+    },
+    {
+      "case": "user_br_2_MAPLE",
+      "request_sha256": "c0579140b3a50085d9588c943cf8f4e595cde92adab2eead39606ab65ea46dc6",
+      "expected": "MAPLE",
+      "correct": false,
+      "context_and_turn_ms": 799.37425,
+      "kv_after": 125,
+      "order": [
+        "joint"
+      ],
+      "reply": "您好！您上传的图片是纯红色的，没有任何其他内容。如果您有任何问题或需要帮助，请随时告诉我！",
+      "submit_ms": 196.372292,
+      "turn_ms": 716.368667
+    },
+    {
+      "case": "text_PIANO",
+      "request_sha256": "219c6d318be7000698b5c587d0e6cd8851707ad6d55d5e26979ebbe456589073",
+      "expected": "PIANO",
+      "correct": true,
+      "context_and_turn_ms": 343.250208,
+      "kv_after": 45,
+      "order": [
+        "text"
+      ],
+      "reply": "PIANO",
+      "submit_ms": 96.002208,
+      "turn_ms": 258.866792
+    },
+    {
+      "case": "system_r_PIANO",
+      "request_sha256": "f088439f5532cd17e7f55005159ff754f8ce2e5a87a2f02fa766579e9ab701e9",
+      "expected": "PIANO",
+      "correct": true,
+      "context_and_turn_ms": 530.968125,
+      "kv_after": 99,
+      "order": [
+        "image"
+      ],
+      "reply": "PIANO",
+      "submit_ms": 206.246167,
+      "turn_ms": 432.656958
+    },
+    {
+      "case": "user_r_0_PIANO",
+      "request_sha256": "b168fb2a202213ccbbfd5cc6dd23f6753a2fb38613865e2162cb0f2e9fe82176",
+      "expected": "PIANO",
+      "correct": false,
+      "context_and_turn_ms": 804.398166,
+      "kv_after": 125,
+      "order": [
+        "joint"
+      ],
+      "reply": "您好！您上传的图片是纯红色的，没有任何其他内容。如果您有任何问题或需要帮助，请随时告诉我！",
+      "submit_ms": 183.388833,
+      "turn_ms": 712.124
+    },
+    {
+      "case": "user_r_1_PIANO",
+      "request_sha256": "0eed292089c4941f12c9b7815d38b7190ca0ef78aa55b4c771b5268b4b36b4c1",
+      "expected": "PIANO",
+      "correct": false,
+      "context_and_turn_ms": 824.854541,
+      "kv_after": 125,
+      "order": [
+        "joint"
+      ],
+      "reply": "您好！您上传的图片是纯红色的，没有任何其他内容。如果您有任何问题或需要帮助，请随时告诉我！",
+      "submit_ms": 218.766584,
+      "turn_ms": 740.686375
+    },
+    {
+      "case": "user_rb_0_PIANO",
+      "request_sha256": "1d1630eacf13ac5941d2ba73640f52b8b8a289c516daec6ea7a35db1c9122244",
+      "expected": "PIANO",
+      "correct": false,
+      "context_and_turn_ms": 843.708666,
+      "kv_after": 127,
+      "order": [
+        "joint"
+      ],
+      "reply": "您好！您上传的图片显示为纯蓝色背景，没有任何其他内容。如果您有任何问题或需要帮助，请随时告诉我！",
+      "submit_ms": 192.358417,
+      "turn_ms": 752.951
+    },
+    {
+      "case": "user_rb_1_PIANO",
+      "request_sha256": "6ab682eae77b7a8b7eb25517357c5893f56a7bcdfd5af7ea38729935f05a201a",
+      "expected": "PIANO",
+      "correct": false,
+      "context_and_turn_ms": 862.115084,
+      "kv_after": 127,
+      "order": [
+        "joint"
+      ],
+      "reply": "您好！您上传的图片显示为纯蓝色背景，没有任何其他内容。如果您有任何问题或需要帮助，请随时告诉我！",
+      "submit_ms": 213.802625,
+      "turn_ms": 773.087125
+    },
+    {
+      "case": "user_rb_2_PIANO",
+      "request_sha256": "4e5286a4f9feb7594a24e4eac6507c1fa4adb227d2fea5f26027da28d8c9cb16",
+      "expected": "PIANO",
+      "correct": false,
+      "context_and_turn_ms": 849.6925,
+      "kv_after": 127,
+      "order": [
+        "joint"
+      ],
+      "reply": "您好！您上传的图片显示为纯蓝色背景，没有任何其他内容。如果您有任何问题或需要帮助，请随时告诉我！",
+      "submit_ms": 201.853833,
+      "turn_ms": 760.475125
+    },
+    {
+      "case": "system_b_PIANO",
+      "request_sha256": "e77dcd96921d42c8597a04939aac4318883c6b10581a7c663411b171e481b5ad",
+      "expected": "PIANO",
+      "correct": true,
+      "context_and_turn_ms": 522.189167,
+      "kv_after": 99,
+      "order": [
+        "image"
+      ],
+      "reply": "PIANO",
+      "submit_ms": 201.568125,
+      "turn_ms": 435.41625
+    },
+    {
+      "case": "user_b_0_PIANO",
+      "request_sha256": "31a97f2abfd891a425c690cb0b2951bd8ac8b714760d829f2f562845efac9807",
+      "expected": "PIANO",
+      "correct": false,
+      "context_and_turn_ms": 807.085958,
+      "kv_after": 127,
+      "order": [
+        "joint"
+      ],
+      "reply": "您好！您上传的图片显示为纯蓝色背景，没有任何其他内容。如果您有任何问题或需要帮助，请随时告诉我！",
+      "submit_ms": 181.791292,
+      "turn_ms": 723.504917
+    },
+    {
+      "case": "user_b_1_PIANO",
+      "request_sha256": "b61bd24374d6d1f8e406b942eaffe7d03e7b541106b1e22be48b683caa9ae602",
+      "expected": "PIANO",
+      "correct": false,
+      "context_and_turn_ms": 808.028083,
+      "kv_after": 127,
+      "order": [
+        "joint"
+      ],
+      "reply": "您好！您上传的图片显示为纯蓝色背景，没有任何其他内容。如果您有任何问题或需要帮助，请随时告诉我！",
+      "submit_ms": 180.824667,
+      "turn_ms": 720.755625
+    },
+    {
+      "case": "user_br_0_PIANO",
+      "request_sha256": "995418e731d6e5209644cc29a11ca6b9cadf395e555201b2a95303bb0e36bd2f",
+      "expected": "PIANO",
+      "correct": false,
+      "context_and_turn_ms": 845.338333,
+      "kv_after": 125,
+      "order": [
+        "joint"
+      ],
+      "reply": "您好！您上传的图片是纯红色的，没有任何其他内容。如果您有任何问题或需要帮助，请随时告诉我！",
+      "submit_ms": 219.986542,
+      "turn_ms": 757.413417
+    },
+    {
+      "case": "user_br_1_PIANO",
+      "request_sha256": "6f895623a6d44a4405f3d46debcd458ec7d050c01a651f4f0e8e012796b92c6c",
+      "expected": "PIANO",
+      "correct": false,
+      "context_and_turn_ms": 798.807667,
+      "kv_after": 125,
+      "order": [
+        "joint"
+      ],
+      "reply": "您好！您上传的图片是纯红色的，没有任何其他内容。如果您有任何问题或需要帮助，请随时告诉我！",
+      "submit_ms": 181.845458,
+      "turn_ms": 713.085542
+    },
+    {
+      "case": "user_br_2_PIANO",
+      "request_sha256": "c37ea5e474dc821ab4e482829e4b10523286c39f8cf09d5d684fc011128a5042",
+      "expected": "PIANO",
+      "correct": false,
+      "context_and_turn_ms": 809.025,
+      "kv_after": 125,
+      "order": [
+        "joint"
+      ],
+      "reply": "您好！您上传的图片是纯红色的，没有任何其他内容。如果您有任何问题或需要帮助，请随时告诉我！",
+      "submit_ms": 177.486584,
+      "turn_ms": 718.840542
+    },
+    {
+      "case": "single_RED",
+      "request_sha256": "bbdcc5fc74433ce87bf4d0a5e558f5f8773c32727aa345b79c791524787aab29",
+      "expected": "RED",
+      "correct": true,
+      "context_and_turn_ms": 505.725708,
+      "kv_after": 106,
+      "order": [
+        "image"
+      ],
+      "reply": "RED",
+      "submit_ms": 188.061791,
+      "turn_ms": 415.615333
+    },
+    {
+      "case": "single_BLUE",
+      "request_sha256": "287ffb3a0da25d1068f64261416163571f0a726f69e59929504dd31346db2815",
+      "expected": "BLUE",
+      "correct": true,
+      "context_and_turn_ms": 478.575208,
+      "kv_after": 106,
+      "order": [
+        "image"
+      ],
+      "reply": "BLUE",
+      "submit_ms": 176.013542,
+      "turn_ms": 400.526417
+    },
+    {
+      "case": "single_GREEN",
+      "request_sha256": "351797bac606421155169e8f07689e3add33a566b63ee5fe8fbc604488ede23a",
+      "expected": "GREEN",
+      "correct": true,
+      "context_and_turn_ms": 450.369167,
+      "kv_after": 106,
+      "order": [
+        "image"
+      ],
+      "reply": "GREEN",
+      "submit_ms": 167.888834,
+      "turn_ms": 376.329667
+    },
+    {
+      "case": "pair_RED_RED",
+      "request_sha256": "702f8800760c15fdc3de4ce2bbcea9994f798fc4a477ee3919f0c5cbe8363d4d",
+      "expected": "RED RED",
+      "correct": true,
+      "context_and_turn_ms": 506.200833,
+      "kv_after": 109,
+      "order": [
+        "image"
+      ],
+      "reply": "Red Red",
+      "submit_ms": 203.614084,
+      "turn_ms": 425.75425
+    },
+    {
+      "case": "pair_RED_BLUE",
+      "request_sha256": "115f15e5ab7510b311e45a513e4f21dbf65f2117e652e2fc87a060da847920ab",
+      "expected": "RED BLUE",
+      "correct": false,
+      "context_and_turn_ms": 473.607458,
+      "kv_after": 109,
+      "order": [
+        "image"
+      ],
+      "reply": "Blue Blue",
+      "submit_ms": 176.533,
+      "turn_ms": 393.310125
+    },
+    {
+      "case": "pair_BLUE_RED",
+      "request_sha256": "de0159660e43bbc6486ab655ec4e8fa146212d8f1aa839d0f52bfb799af73d47",
+      "expected": "BLUE RED",
+      "correct": false,
+      "context_and_turn_ms": 469.36575,
+      "kv_after": 109,
+      "order": [
+        "image"
+      ],
+      "reply": "Red Red",
+      "submit_ms": 175.709959,
+      "turn_ms": 393.628375
+    },
+    {
+      "case": "pair_BLUE_BLUE",
+      "request_sha256": "bd2beed7ef269c92b06b9a8d957339d222eef29d86eb05bd0f185f6415396fc4",
+      "expected": "BLUE BLUE",
+      "correct": true,
+      "context_and_turn_ms": 494.254208,
+      "kv_after": 109,
+      "order": [
+        "image"
+      ],
+      "reply": "Blue Blue",
+      "submit_ms": 195.576667,
+      "turn_ms": 414.813708
+    },
+    {
+      "case": "triple_RED_BLUE_GREEN",
+      "request_sha256": "e879fc7b56519e76620fe43bfecb32ea0cc04fca2436d0b2f9ef78723bd89ff2",
+      "expected": "RED BLUE GREEN",
+      "correct": false,
+      "context_and_turn_ms": 535.829125,
+      "kv_after": 110,
+      "order": [
+        "image"
+      ],
+      "reply": "Green Green Green",
+      "submit_ms": 206.281,
+      "turn_ms": 445.553041
+    },
+    {
+      "case": "panel_RED_BLUE_GREEN",
+      "request_sha256": "43c0c8f12c5ff8ce2c0131ddf59e33935c6ba00ed5d2d118655575d3d67a8f3f",
+      "expected": "RED BLUE GREEN",
+      "correct": true,
+      "context_and_turn_ms": 478.453584,
+      "kv_after": 116,
+      "order": [
+        "image"
+      ],
+      "reply": "Red Blue Green",
+      "submit_ms": 174.124083,
+      "turn_ms": 403.733333
+    },
+    {
+      "case": "triple_RED_GREEN_BLUE",
+      "request_sha256": "9b59d9036353b3f32ddc91b62f5a820d8ea98d3e158b2afea48279728fe35dc5",
+      "expected": "RED GREEN BLUE",
+      "correct": false,
+      "context_and_turn_ms": 490.10975,
+      "kv_after": 110,
+      "order": [
+        "image"
+      ],
+      "reply": "Blue Blue Blue",
+      "submit_ms": 171.381333,
+      "turn_ms": 416.185
+    },
+    {
+      "case": "panel_RED_GREEN_BLUE",
+      "request_sha256": "4cb5e0627e8ed3a3ff9da8be402ec6e474631c8deb32a2f4604a64684ec13402",
+      "expected": "RED GREEN BLUE",
+      "correct": true,
+      "context_and_turn_ms": 549.580292,
+      "kv_after": 116,
+      "order": [
+        "image"
+      ],
+      "reply": "Red Green Blue",
+      "submit_ms": 199.644417,
+      "turn_ms": 458.453292
+    },
+    {
+      "case": "triple_BLUE_RED_GREEN",
+      "request_sha256": "81a2ff066df206d9ce8f9e923ec9da4eada29073370898b0f45896003e8ba71f",
+      "expected": "BLUE RED GREEN",
+      "correct": false,
+      "context_and_turn_ms": 493.522417,
+      "kv_after": 110,
+      "order": [
+        "image"
+      ],
+      "reply": "Green Green Green",
+      "submit_ms": 178.4465,
+      "turn_ms": 411.009625
+    },
+    {
+      "case": "panel_BLUE_RED_GREEN",
+      "request_sha256": "38c92bef461e705fd1dd30c3e39dc6b108576cfc29d82fdcb54a5e97f1fa6b2e",
+      "expected": "BLUE RED GREEN",
+      "correct": true,
+      "context_and_turn_ms": 493.905708,
+      "kv_after": 116,
+      "order": [
+        "image"
+      ],
+      "reply": "Blue Red Green",
+      "submit_ms": 181.255,
+      "turn_ms": 417.571
+    },
+    {
+      "case": "triple_BLUE_GREEN_RED",
+      "request_sha256": "6d5bc4b83815984d04920be50a6fbbbd98f24c43a1c4b8286549b617e8e1762a",
+      "expected": "BLUE GREEN RED",
+      "correct": false,
+      "context_and_turn_ms": 475.187208,
+      "kv_after": 110,
+      "order": [
+        "image"
+      ],
+      "reply": "Red Green Blue",
+      "submit_ms": 171.802542,
+      "turn_ms": 398.874417
+    },
+    {
+      "case": "panel_BLUE_GREEN_RED",
+      "request_sha256": "4b759b56a521358bc0096597e8ec944c7a426781f16363dc0983cdfe087c8f41",
+      "expected": "BLUE GREEN RED",
+      "correct": true,
+      "context_and_turn_ms": 480.149625,
+      "kv_after": 116,
+      "order": [
+        "image"
+      ],
+      "reply": "Blue Green Red",
+      "submit_ms": 172.285125,
+      "turn_ms": 402.948958
+    },
+    {
+      "case": "triple_GREEN_RED_BLUE",
+      "request_sha256": "896af898009295245c05e3bed3152f5e159edc9615c540b970f165d243fbbc03",
+      "expected": "GREEN RED BLUE",
+      "correct": false,
+      "context_and_turn_ms": 470.53675,
+      "kv_after": 110,
+      "order": [
+        "image"
+      ],
+      "reply": "Blue Blue Blue",
+      "submit_ms": 172.260167,
+      "turn_ms": 394.877583
+    },
+    {
+      "case": "panel_GREEN_RED_BLUE",
+      "request_sha256": "3b072d857a9f36769ce44717100123978cefb144c581d3fca913533cf0f117ec",
+      "expected": "GREEN RED BLUE",
+      "correct": true,
+      "context_and_turn_ms": 487.036166,
+      "kv_after": 116,
+      "order": [
+        "image"
+      ],
+      "reply": "Green Red Blue",
+      "submit_ms": 174.67075,
+      "turn_ms": 410.871167
+    },
+    {
+      "case": "triple_GREEN_BLUE_RED",
+      "request_sha256": "003119d20f7a4c47cdf7cef7c42e95d0429b0bbdb39249a74d57d137dd46c7e5",
+      "expected": "GREEN BLUE RED",
+      "correct": false,
+      "context_and_turn_ms": 481.94725,
+      "kv_after": 110,
+      "order": [
+        "image"
+      ],
+      "reply": "Red Green Blue",
+      "submit_ms": 173.5105,
+      "turn_ms": 405.119667
+    },
+    {
+      "case": "panel_GREEN_BLUE_RED",
+      "request_sha256": "fb899cd6ca31c06974a7bf476094462f991f1b5ed1554027939a1b1953f70079",
+      "expected": "GREEN BLUE RED",
+      "correct": true,
+      "context_and_turn_ms": 488.707292,
+      "kv_after": 116,
+      "order": [
+        "image"
+      ],
+      "reply": "Green Blue Red",
+      "submit_ms": 174.176208,
+      "turn_ms": 408.128292
+    }
+  ],
+  "ordered": [
+    {
+      "case": "warmup",
+      "request_sha256": "b0627670c04ca0ca6882bc888cb0ce1dc47e1c6a16257e401bbc43afcb7d67c5",
+      "expected": "RED",
+      "correct": true,
+      "context_and_turn_ms": 438.8215,
+      "kv_after": 104,
+      "order": [
+        "image"
+      ],
+      "reply": "RED",
+      "submit_ms": 160.53375,
+      "turn_ms": 358.223042
+    },
+    {
+      "case": "text_MAPLE",
+      "request_sha256": "7278377df52afd002722ef541935eded2b0abb85c139df4344f35418658d6da3",
+      "expected": "MAPLE",
+      "correct": true,
+      "context_and_turn_ms": 294.387125,
+      "kv_after": 45,
+      "order": [
+        "text"
+      ],
+      "reply": "MAPLE",
+      "submit_ms": 65.916917,
+      "turn_ms": 216.582458
+    },
+    {
+      "case": "system_r_MAPLE",
+      "request_sha256": "e16d7c14b06e731249f89b27d61b3ad3addb1751dcfd6281a0e01e395b1d448a",
+      "expected": "MAPLE",
+      "correct": false,
+      "context_and_turn_ms": 533.386542,
+      "kv_after": 107,
+      "order": [
+        "image"
+      ],
+      "reply": "<model_answer>MAPLE</model_answer>",
+      "submit_ms": 150.196541,
+      "turn_ms": 455.319958
+    },
+    {
+      "case": "user_r_0_MAPLE",
+      "request_sha256": "e7bf51e6f736bc54a2b7bf9cb0c868aee82adfb99a329228ad8abb96cd3c85dc",
+      "expected": "MAPLE",
+      "correct": true,
+      "context_and_turn_ms": 461.557833,
+      "kv_after": 111,
+      "order": [
+        "text",
+        "image"
+      ],
+      "reply": "MAPLE",
+      "submit_ms": 160.362875,
+      "turn_ms": 371.568125
+    },
+    {
+      "case": "user_r_1_MAPLE",
+      "request_sha256": "040e24a78da10ba1078807c4b582d8cc27e77f70873ccae865fe359d9d327a5a",
+      "expected": "MAPLE",
+      "correct": true,
+      "context_and_turn_ms": 477.330167,
+      "kv_after": 111,
+      "order": [
+        "image",
+        "text"
+      ],
+      "reply": "MAPLE",
+      "submit_ms": 156.287667,
+      "turn_ms": 396.737083
+    },
+    {
+      "case": "user_rb_0_MAPLE",
+      "request_sha256": "8eb9b5f40c3c621d86fb7b8d529063f150d9dc0dbc0c250e2226e0e4286876ad",
+      "expected": "MAPLE",
+      "correct": true,
+      "context_and_turn_ms": 561.331625,
+      "kv_after": 177,
+      "order": [
+        "text",
+        "image",
+        "image"
+      ],
+      "reply": "MAPLE",
+      "submit_ms": 244.255625,
+      "turn_ms": 480.58425
+    },
+    {
+      "case": "user_rb_1_MAPLE",
+      "request_sha256": "9c2a53a353b4ee49411afa789ad308ca1111a2ba8118fde97cfb20841ec37733",
+      "expected": "MAPLE",
+      "correct": true,
+      "context_and_turn_ms": 596.361083,
+      "kv_after": 177,
+      "order": [
+        "image",
+        "text",
+        "image"
+      ],
+      "reply": "MAPLE",
+      "submit_ms": 246.907875,
+      "turn_ms": 517.343333
+    },
+    {
+      "case": "user_rb_2_MAPLE",
+      "request_sha256": "99045d29bae568fcb4b85b84eee539a7a6d1a473130b272a1740f8f685bf76e3",
+      "expected": "MAPLE",
+      "correct": true,
+      "context_and_turn_ms": 595.630083,
+      "kv_after": 177,
+      "order": [
+        "image",
+        "image",
+        "text"
+      ],
+      "reply": "MAPLE",
+      "submit_ms": 256.196,
+      "turn_ms": 517.643875
+    },
+    {
+      "case": "system_b_MAPLE",
+      "request_sha256": "a17379cd7e862a5fd4a9c368529980e014d1763010bee4ab21aa3ef559d405ce",
+      "expected": "MAPLE",
+      "correct": false,
+      "context_and_turn_ms": 565.64925,
+      "kv_after": 108,
+      "order": [
+        "image"
+      ],
+      "reply": "```python\nprint(\"Hello, World!\")\n```",
+      "submit_ms": 151.527667,
+      "turn_ms": 479.947833
+    },
+    {
+      "case": "user_b_0_MAPLE",
+      "request_sha256": "2e618d4dd1198872f29d33a61aebad6ec7d212c4c9bbef78def8c44bfd56d606",
+      "expected": "MAPLE",
+      "correct": true,
+      "context_and_turn_ms": 466.069459,
+      "kv_after": 111,
+      "order": [
+        "text",
+        "image"
+      ],
+      "reply": "MAPLE",
+      "submit_ms": 161.107167,
+      "turn_ms": 380.692959
+    },
+    {
+      "case": "user_b_1_MAPLE",
+      "request_sha256": "485dbbd65e63dcd79886f7f97b4aa1cda1cae8645b72be45168ed7bdaa5d1a2f",
+      "expected": "MAPLE",
+      "correct": true,
+      "context_and_turn_ms": 517.060209,
+      "kv_after": 111,
+      "order": [
+        "image",
+        "text"
+      ],
+      "reply": "MAPLE",
+      "submit_ms": 179.254417,
+      "turn_ms": 430.158708
+    },
+    {
+      "case": "user_br_0_MAPLE",
+      "request_sha256": "483f5605ebe72b5effbde830de21a530b8496c35c74042b69c84049518d21e7e",
+      "expected": "MAPLE",
+      "correct": true,
+      "context_and_turn_ms": 635.108708,
+      "kv_after": 177,
+      "order": [
+        "text",
+        "image",
+        "image"
+      ],
+      "reply": "MAPLE",
+      "submit_ms": 290.363958,
+      "turn_ms": 551.361333
+    },
+    {
+      "case": "user_br_1_MAPLE",
+      "request_sha256": "737811876f6201ff2d58962ae687c2d2bd024dc3dab87feb5f677f1fa0193d1f",
+      "expected": "MAPLE",
+      "correct": true,
+      "context_and_turn_ms": 705.8765,
+      "kv_after": 177,
+      "order": [
+        "image",
+        "text",
+        "image"
+      ],
+      "reply": "MAPLE",
+      "submit_ms": 310.293,
+      "turn_ms": 610.98425
+    },
+    {
+      "case": "user_br_2_MAPLE",
+      "request_sha256": "c0579140b3a50085d9588c943cf8f4e595cde92adab2eead39606ab65ea46dc6",
+      "expected": "MAPLE",
+      "correct": true,
+      "context_and_turn_ms": 659.036916,
+      "kv_after": 177,
+      "order": [
+        "image",
+        "image",
+        "text"
+      ],
+      "reply": "MAPLE",
+      "submit_ms": 297.806333,
+      "turn_ms": 571.660125
+    },
+    {
+      "case": "text_PIANO",
+      "request_sha256": "219c6d318be7000698b5c587d0e6cd8851707ad6d55d5e26979ebbe456589073",
+      "expected": "PIANO",
+      "correct": true,
+      "context_and_turn_ms": 361.70275,
+      "kv_after": 45,
+      "order": [
+        "text"
+      ],
+      "reply": "PIANO",
+      "submit_ms": 107.550542,
+      "turn_ms": 272.965292
+    },
+    {
+      "case": "system_r_PIANO",
+      "request_sha256": "f088439f5532cd17e7f55005159ff754f8ce2e5a87a2f02fa766579e9ab701e9",
+      "expected": "PIANO",
+      "correct": true,
+      "context_and_turn_ms": 536.187667,
+      "kv_after": 99,
+      "order": [
+        "image"
+      ],
+      "reply": "PIANO",
+      "submit_ms": 183.93775,
+      "turn_ms": 442.557541
+    },
+    {
+      "case": "user_r_0_PIANO",
+      "request_sha256": "b168fb2a202213ccbbfd5cc6dd23f6753a2fb38613865e2162cb0f2e9fe82176",
+      "expected": "PIANO",
+      "correct": true,
+      "context_and_turn_ms": 545.948959,
+      "kv_after": 111,
+      "order": [
+        "text",
+        "image"
+      ],
+      "reply": "PIANO",
+      "submit_ms": 220.065667,
+      "turn_ms": 453.378709
+    },
+    {
+      "case": "user_r_1_PIANO",
+      "request_sha256": "0eed292089c4941f12c9b7815d38b7190ca0ef78aa55b4c771b5268b4b36b4c1",
+      "expected": "PIANO",
+      "correct": true,
+      "context_and_turn_ms": 525.246042,
+      "kv_after": 111,
+      "order": [
+        "image",
+        "text"
+      ],
+      "reply": "PIANO",
+      "submit_ms": 177.008625,
+      "turn_ms": 442.083459
+    },
+    {
+      "case": "user_rb_0_PIANO",
+      "request_sha256": "1d1630eacf13ac5941d2ba73640f52b8b8a289c516daec6ea7a35db1c9122244",
+      "expected": "PIANO",
+      "correct": true,
+      "context_and_turn_ms": 655.858084,
+      "kv_after": 177,
+      "order": [
+        "text",
+        "image",
+        "image"
+      ],
+      "reply": "PIANO",
+      "submit_ms": 271.886,
+      "turn_ms": 568.067125
+    },
+    {
+      "case": "user_rb_1_PIANO",
+      "request_sha256": "6ab682eae77b7a8b7eb25517357c5893f56a7bcdfd5af7ea38729935f05a201a",
+      "expected": "PIANO",
+      "correct": true,
+      "context_and_turn_ms": 705.464833,
+      "kv_after": 177,
+      "order": [
+        "image",
+        "text",
+        "image"
+      ],
+      "reply": "PIANO",
+      "submit_ms": 313.565625,
+      "turn_ms": 622.622667
+    },
+    {
+      "case": "user_rb_2_PIANO",
+      "request_sha256": "4e5286a4f9feb7594a24e4eac6507c1fa4adb227d2fea5f26027da28d8c9cb16",
+      "expected": "PIANO",
+      "correct": true,
+      "context_and_turn_ms": 676.962917,
+      "kv_after": 177,
+      "order": [
+        "image",
+        "image",
+        "text"
+      ],
+      "reply": "PIANO",
+      "submit_ms": 286.666333,
+      "turn_ms": 589.700541
+    },
+    {
+      "case": "system_b_PIANO",
+      "request_sha256": "e77dcd96921d42c8597a04939aac4318883c6b10581a7c663411b171e481b5ad",
+      "expected": "PIANO",
+      "correct": true,
+      "context_and_turn_ms": 510.612208,
+      "kv_after": 99,
+      "order": [
+        "image"
+      ],
+      "reply": "PIANO",
+      "submit_ms": 183.452625,
+      "turn_ms": 419.931583
+    },
+    {
+      "case": "user_b_0_PIANO",
+      "request_sha256": "31a97f2abfd891a425c690cb0b2951bd8ac8b714760d829f2f562845efac9807",
+      "expected": "PIANO",
+      "correct": true,
+      "context_and_turn_ms": 558.911458,
+      "kv_after": 111,
+      "order": [
+        "text",
+        "image"
+      ],
+      "reply": "PIANO",
+      "submit_ms": 208.981291,
+      "turn_ms": 473.656916
+    },
+    {
+      "case": "user_b_1_PIANO",
+      "request_sha256": "b61bd24374d6d1f8e406b942eaffe7d03e7b541106b1e22be48b683caa9ae602",
+      "expected": "PIANO",
+      "correct": true,
+      "context_and_turn_ms": 563.686583,
+      "kv_after": 111,
+      "order": [
+        "image",
+        "text"
+      ],
+      "reply": "PIANO",
+      "submit_ms": 215.459791,
+      "turn_ms": 474.733625
+    },
+    {
+      "case": "user_br_0_PIANO",
+      "request_sha256": "995418e731d6e5209644cc29a11ca6b9cadf395e555201b2a95303bb0e36bd2f",
+      "expected": "PIANO",
+      "correct": true,
+      "context_and_turn_ms": 637.037041,
+      "kv_after": 177,
+      "order": [
+        "text",
+        "image",
+        "image"
+      ],
+      "reply": "PIANO",
+      "submit_ms": 257.517666,
+      "turn_ms": 553.256833
+    },
+    {
+      "case": "user_br_1_PIANO",
+      "request_sha256": "6f895623a6d44a4405f3d46debcd458ec7d050c01a651f4f0e8e012796b92c6c",
+      "expected": "PIANO",
+      "correct": true,
+      "context_and_turn_ms": 690.902459,
+      "kv_after": 177,
+      "order": [
+        "image",
+        "text",
+        "image"
+      ],
+      "reply": "PIANO",
+      "submit_ms": 293.335292,
+      "turn_ms": 597.496709
+    },
+    {
+      "case": "user_br_2_PIANO",
+      "request_sha256": "c37ea5e474dc821ab4e482829e4b10523286c39f8cf09d5d684fc011128a5042",
+      "expected": "PIANO",
+      "correct": true,
+      "context_and_turn_ms": 644.614875,
+      "kv_after": 177,
+      "order": [
+        "image",
+        "image",
+        "text"
+      ],
+      "reply": "PIANO",
+      "submit_ms": 260.754667,
+      "turn_ms": 564.003209
+    },
+    {
+      "case": "single_RED",
+      "request_sha256": "bbdcc5fc74433ce87bf4d0a5e558f5f8773c32727aa345b79c791524787aab29",
+      "expected": "RED",
+      "correct": true,
+      "context_and_turn_ms": 534.227459,
+      "kv_after": 106,
+      "order": [
+        "image"
+      ],
+      "reply": "RED",
+      "submit_ms": 212.499375,
+      "turn_ms": 436.380208
+    },
+    {
+      "case": "single_BLUE",
+      "request_sha256": "287ffb3a0da25d1068f64261416163571f0a726f69e59929504dd31346db2815",
+      "expected": "BLUE",
+      "correct": true,
+      "context_and_turn_ms": 465.062209,
+      "kv_after": 106,
+      "order": [
+        "image"
+      ],
+      "reply": "BLUE",
+      "submit_ms": 176.761916,
+      "turn_ms": 388.242791
+    },
+    {
+      "case": "single_GREEN",
+      "request_sha256": "351797bac606421155169e8f07689e3add33a566b63ee5fe8fbc604488ede23a",
+      "expected": "GREEN",
+      "correct": true,
+      "context_and_turn_ms": 502.969042,
+      "kv_after": 106,
+      "order": [
+        "image"
+      ],
+      "reply": "GREEN",
+      "submit_ms": 191.491791,
+      "turn_ms": 426.144708
+    },
+    {
+      "case": "pair_RED_RED",
+      "request_sha256": "702f8800760c15fdc3de4ce2bbcea9994f798fc4a477ee3919f0c5cbe8363d4d",
+      "expected": "RED RED",
+      "correct": true,
+      "context_and_turn_ms": 594.852708,
+      "kv_after": 175,
+      "order": [
+        "image",
+        "image"
+      ],
+      "reply": "Red Red",
+      "submit_ms": 270.512916,
+      "turn_ms": 519.099041
+    },
+    {
+      "case": "pair_RED_BLUE",
+      "request_sha256": "115f15e5ab7510b311e45a513e4f21dbf65f2117e652e2fc87a060da847920ab",
+      "expected": "RED BLUE",
+      "correct": true,
+      "context_and_turn_ms": 595.329417,
+      "kv_after": 175,
+      "order": [
+        "image",
+        "image"
+      ],
+      "reply": "Red Blue",
+      "submit_ms": 262.7,
+      "turn_ms": 514.3645
+    },
+    {
+      "case": "pair_BLUE_RED",
+      "request_sha256": "de0159660e43bbc6486ab655ec4e8fa146212d8f1aa839d0f52bfb799af73d47",
+      "expected": "BLUE RED",
+      "correct": true,
+      "context_and_turn_ms": 598.400375,
+      "kv_after": 175,
+      "order": [
+        "image",
+        "image"
+      ],
+      "reply": "Blue Red",
+      "submit_ms": 277.077875,
+      "turn_ms": 522.84275
+    },
+    {
+      "case": "pair_BLUE_BLUE",
+      "request_sha256": "bd2beed7ef269c92b06b9a8d957339d222eef29d86eb05bd0f185f6415396fc4",
+      "expected": "BLUE BLUE",
+      "correct": true,
+      "context_and_turn_ms": 614.83425,
+      "kv_after": 175,
+      "order": [
+        "image",
+        "image"
+      ],
+      "reply": "Blue Blue",
+      "submit_ms": 271.09825,
+      "turn_ms": 536.224833
+    },
+    {
+      "case": "triple_RED_BLUE_GREEN",
+      "request_sha256": "e879fc7b56519e76620fe43bfecb32ea0cc04fca2436d0b2f9ef78723bd89ff2",
+      "expected": "RED BLUE GREEN",
+      "correct": true,
+      "context_and_turn_ms": 722.573417,
+      "kv_after": 242,
+      "order": [
+        "image",
+        "image",
+        "image"
+      ],
+      "reply": "Red Blue Green",
+      "submit_ms": 351.645208,
+      "turn_ms": 646.65325
+    },
+    {
+      "case": "panel_RED_BLUE_GREEN",
+      "request_sha256": "43c0c8f12c5ff8ce2c0131ddf59e33935c6ba00ed5d2d118655575d3d67a8f3f",
+      "expected": "RED BLUE GREEN",
+      "correct": true,
+      "context_and_turn_ms": 518.144958,
+      "kv_after": 116,
+      "order": [
+        "image"
+      ],
+      "reply": "Red Blue Green",
+      "submit_ms": 177.416125,
+      "turn_ms": 441.366584
+    },
+    {
+      "case": "triple_RED_GREEN_BLUE",
+      "request_sha256": "9b59d9036353b3f32ddc91b62f5a820d8ea98d3e158b2afea48279728fe35dc5",
+      "expected": "RED GREEN BLUE",
+      "correct": true,
+      "context_and_turn_ms": 756.6885,
+      "kv_after": 244,
+      "order": [
+        "image",
+        "image",
+        "image"
+      ],
+      "reply": "Red, Green, Blue",
+      "submit_ms": 350.505958,
+      "turn_ms": 679.092625
+    },
+    {
+      "case": "panel_RED_GREEN_BLUE",
+      "request_sha256": "4cb5e0627e8ed3a3ff9da8be402ec6e474631c8deb32a2f4604a64684ec13402",
+      "expected": "RED GREEN BLUE",
+      "correct": true,
+      "context_and_turn_ms": 554.05625,
+      "kv_after": 116,
+      "order": [
+        "image"
+      ],
+      "reply": "Red Green Blue",
+      "submit_ms": 202.73675,
+      "turn_ms": 459.342208
+    },
+    {
+      "case": "triple_BLUE_RED_GREEN",
+      "request_sha256": "81a2ff066df206d9ce8f9e923ec9da4eada29073370898b0f45896003e8ba71f",
+      "expected": "BLUE RED GREEN",
+      "correct": true,
+      "context_and_turn_ms": 709.454833,
+      "kv_after": 242,
+      "order": [
+        "image",
+        "image",
+        "image"
+      ],
+      "reply": "Blue Red Green",
+      "submit_ms": 345.286375,
+      "turn_ms": 633.167875
+    },
+    {
+      "case": "panel_BLUE_RED_GREEN",
+      "request_sha256": "38c92bef461e705fd1dd30c3e39dc6b108576cfc29d82fdcb54a5e97f1fa6b2e",
+      "expected": "BLUE RED GREEN",
+      "correct": true,
+      "context_and_turn_ms": 486.27925,
+      "kv_after": 116,
+      "order": [
+        "image"
+      ],
+      "reply": "Blue Red Green",
+      "submit_ms": 174.585792,
+      "turn_ms": 409.835792
+    },
+    {
+      "case": "triple_BLUE_GREEN_RED",
+      "request_sha256": "6d5bc4b83815984d04920be50a6fbbbd98f24c43a1c4b8286549b617e8e1762a",
+      "expected": "BLUE GREEN RED",
+      "correct": true,
+      "context_and_turn_ms": 704.924042,
+      "kv_after": 242,
+      "order": [
+        "image",
+        "image",
+        "image"
+      ],
+      "reply": "Blue Green Red",
+      "submit_ms": 344.276708,
+      "turn_ms": 631.350583
+    },
+    {
+      "case": "panel_BLUE_GREEN_RED",
+      "request_sha256": "4b759b56a521358bc0096597e8ec944c7a426781f16363dc0983cdfe087c8f41",
+      "expected": "BLUE GREEN RED",
+      "correct": true,
+      "context_and_turn_ms": 489.911666,
+      "kv_after": 116,
+      "order": [
+        "image"
+      ],
+      "reply": "Blue Green Red",
+      "submit_ms": 177.172334,
+      "turn_ms": 411.166125
+    },
+    {
+      "case": "triple_GREEN_RED_BLUE",
+      "request_sha256": "896af898009295245c05e3bed3152f5e159edc9615c540b970f165d243fbbc03",
+      "expected": "GREEN RED BLUE",
+      "correct": true,
+      "context_and_turn_ms": 709.615208,
+      "kv_after": 242,
+      "order": [
+        "image",
+        "image",
+        "image"
+      ],
+      "reply": "Green Red Blue",
+      "submit_ms": 344.318792,
+      "turn_ms": 630.986208
+    },
+    {
+      "case": "panel_GREEN_RED_BLUE",
+      "request_sha256": "3b072d857a9f36769ce44717100123978cefb144c581d3fca913533cf0f117ec",
+      "expected": "GREEN RED BLUE",
+      "correct": true,
+      "context_and_turn_ms": 493.140167,
+      "kv_after": 116,
+      "order": [
+        "image"
+      ],
+      "reply": "Green Red Blue",
+      "submit_ms": 176.585542,
+      "turn_ms": 412.648417
+    },
+    {
+      "case": "triple_GREEN_BLUE_RED",
+      "request_sha256": "003119d20f7a4c47cdf7cef7c42e95d0429b0bbdb39249a74d57d137dd46c7e5",
+      "expected": "GREEN BLUE RED",
+      "correct": true,
+      "context_and_turn_ms": 710.44175,
+      "kv_after": 242,
+      "order": [
+        "image",
+        "image",
+        "image"
+      ],
+      "reply": "Green Blue Red",
+      "submit_ms": 345.589625,
+      "turn_ms": 632.216
+    },
+    {
+      "case": "panel_GREEN_BLUE_RED",
+      "request_sha256": "fb899cd6ca31c06974a7bf476094462f991f1b5ed1554027939a1b1953f70079",
+      "expected": "GREEN BLUE RED",
+      "correct": true,
+      "context_and_turn_ms": 484.281667,
+      "kv_after": 116,
+      "order": [
+        "image"
+      ],
+      "reply": "Green Blue Red",
+      "submit_ms": 174.941416,
+      "turn_ms": 408.311291
+    }
+  ]
+}

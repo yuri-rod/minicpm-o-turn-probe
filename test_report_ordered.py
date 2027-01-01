@@ -20,6 +20,8 @@ class OrderedResultTests(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, "Excluded"):
                         check(data, baseline)
                     continue
+                with self.assertRaisesRegex(ValueError, "Excluded"):
+                    check(dict(data, accepted=False), baseline)
                 groups = check(data, baseline)
                 for counts in groups.values():
                     self.assertEqual(sum(row["turns"] for row in counts.values()), 45)

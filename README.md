@@ -194,3 +194,7 @@ The [Metal measurements](results/ordered/metal.json) compare two ways of submitt
 Alternate which path goes first, starting with the control for warmup. turn_ms covers system prefill through decode. submit_ms stops when the last call returns and can exclude queued work. context_and_turn_ms includes context creation. None of these measures gateway latency.
 
 **The first Metal result is withdrawn.** The runner returned a reply despite three failed llama_decode calls during turn 75. The first hybrid run stopped on a Metal command buffer error. No totals from these runs are valid for comparison.
+
+For the rerun, initialize prefill_done to false before the first prefill of each new native context. The runner checks the engine log for failed evaluations, incomplete image counts and any prefill completion logged after decode started. Its raw logs stay local. The offline verifier checks the archived request hashes, item types in submission order and scores against the original suite.
+
+The [Core ML vision rerun](results/ordered/hybrid.json) completed 92 decodes including warmups. The archived gateway and joint control scored 15/45 each. Ordered prefill scored 43/45, including all 20 mixed user questions, four pairs and six triples. Both misses were system-only instructions. Check with `python report_ordered.py results --mode hybrid`.

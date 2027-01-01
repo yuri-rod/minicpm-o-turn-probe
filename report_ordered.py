@@ -11,7 +11,7 @@ REVISION = "b615cabab0615dc8b2a3efdc798f4d094a2420ad"
 
 
 def check(data, baseline):
-    if data.get("accepted") is False:
+    if data.get("accepted") is not True:
         raise ValueError("Excluded run")
     if (data["model"], data["revision"], data["mode"], data["config"]) != (
             MODEL, REVISION, baseline["mode"], CONFIG):
@@ -44,8 +44,10 @@ def check(data, baseline):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("directory", type=Path)
-    folder = parser.parse_args().directory
-    for mode in ("metal", "hybrid"):
+    parser.add_argument("--mode", choices=("metal", "hybrid"))
+    args = parser.parse_args()
+    folder = args.directory
+    for mode in ([args.mode] if args.mode else ["metal", "hybrid"]):
         baseline = json.loads((folder / f"mixed-{mode}.json").read_text())
         data = json.loads((folder / "ordered" / f"{mode}.json").read_text())
         if mode != baseline["mode"]:
