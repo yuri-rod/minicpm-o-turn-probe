@@ -140,3 +140,7 @@ The original setup initialized duplex speech and then switched to a text-only re
 | Core ML | Off | 2.125 | 423.36 | 377.60 |
 
 The Metal confirmation reversed the initial order. The hybrid comparison used a single pair. The first request is timed separately from worker startup. These are fresh processes on a running system with cached weights.
+
+### Batch sizes
+
+The engine confirmed 512, 1,024 and 2,048 logical batch sizes. Vision medians were 344.52, 347.02 and 342.41 ms. The recall prompt took 1205.36, 1200.92 and 1192.53 ms. The final LLM context reported a physical microbatch of 128 for every requested value (128, 256 or 512). The three microbatch rows repeat the same effective configuration. The original logical batch remains 2,048.
