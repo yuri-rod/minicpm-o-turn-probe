@@ -107,3 +107,13 @@ On four matching controls per pair, the median hybrid increases were 28.62 and 2
 python score.py --paired results/screened-metal-q1-1.json results/screened-hybrid-q2-1.json
 python score.py --paired results/screened-metal-q4-2.json results/screened-hybrid-q3-1.json
 ```
+
+## Hardware tuning workload
+
+Use `python tuning.py --gateway 8066 --worker 22465 --output local-run.json` with the pinned Apple Silicon stack and macmon on PATH. The workload uses the same fresh-session client, seed and model as the basic probe. Set PROBE_ENGINE_PID to the local server PID to include sampled process RSS. Keep local logs outside Git.
+
+Start a fresh worker for each entry in [profiles.py](profiles.py). Pass the profile's `flags()` to llama-omni-server in addition to the checkpoint, port, `-ngl 99` and `--seed 123`. Keep OMNI_O5_VPM_FLASH_ATTN=0. For omni_init, set media_type=2, fc_mode=false, and use the profile's speech_start value for both use_tts and duplex_mode. Use vision_backend=metal for Metal. For hybrid, use vision_backend=coreml with the 448 px encoder and OMNI_COREML_COMPUTE_UNITS=ane. Both paths use Metal for the LLM. Only the original profile starts with speech synthesis enabled. All client turns request text output.
+
+The first panel warms the model. Then the worker receives eight vision questions, one recall question with 1,152 filler words, and one fixed copying task. The repeated image controls measure consistency. They give four distinct inputs. The long case checks a larger prompt than the short vision turns. This is a synthetic correctness check and cannot establish general model quality.
+
+The output sequence from 1 to 24 has 62 visible tokens under the pinned model. Verify using `llama-tokenize -m "$MODEL" --no-bos --no-escape --ids -p "$(seq -s ' ' 1 24)"`. The rate divides 62 by the server's generate_ms in seconds only when the returned text matches. It includes any server overhead in that interval. Vision medians exclude warmup and both text tasks. Power and peak memory span all scored turns and include activity outside the process. The client samples macmon at 400 ms intervals.

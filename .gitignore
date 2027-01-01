@@ -19,3 +19,8 @@
 !/results/screened-hybrid-q2-1.json
 !/results/screened-hybrid-q3-1.json
 !/results/screened-metal-q4-2.json
+!/profiles.py
+!/tuning.py
+!/test_tuning.py
+!/results/tuning/
+!/results/tuning/*.json
