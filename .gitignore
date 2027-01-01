@@ -25,3 +25,5 @@
 !/results/tuning/
 !/results/tuning/*.json
 !/report_tuning.py
+!/results/startup-metal.json
+!/results/startup-hybrid.json

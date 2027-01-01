@@ -179,3 +179,7 @@ Load ends at worker registration. First measures a separate warmup request. Visi
 | [threads-8](results/tuning/threads-8.json) | 2.35 | 378 | 344 | 1193 | 64.32 | 49.1 | 25.15 | 10/10 |
 | [vision-confirm](results/tuning/vision-confirm.json) | 2.36 | 378 | 345 | 1197 | 64.36 | 48.4 | 25.18 | 10/10 |
 | [vision](results/tuning/vision.json) | 2.30 | 383 | 342 | 1193 | 64.91 | 47.1 | 25.19 | 10/10 |
+
+### Mixed-input regression check
+
+The original nine scored cases ran again with speech synthesis and duplex mode off at startup. [Metal](results/startup-metal.json) and [Core ML vision](results/startup-hybrid.json) each loaded the LLM once and scored 5/9. Request hashes and per-case scores matched the original runs. Both workers omitted the user code on the image-plus-text turn, returned the system code wrapped in tags and repeated the last color for both two-image orders. Both combined panels passed. The startup change leaves these failures unresolved.
