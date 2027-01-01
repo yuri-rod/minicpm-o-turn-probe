@@ -3,7 +3,7 @@ from dataclasses import asdict
 import json
 from pathlib import Path
 
-from profiles import profiles
+from profiles import FLASH_REVISION, FLASH_TESTS, profiles
 from tuning import CONFIG, MODEL, summarize
 
 
@@ -17,6 +17,9 @@ def check(data):
     if summarize(result["turns"], result["telemetry"]) != result["summary"]:
         raise ValueError("Measurement mismatch")
     observed = data["observed"]
+    if data["name"] in FLASH_TESTS:
+        if observed["revision"] != FLASH_REVISION or observed["vision_flash"] != FLASH_TESTS[data["name"]]:
+            raise ValueError("Wrong flash build or setting")
     if observed["vision"] != spec.mode or observed["tts_loaded"] != spec.speech_start:
         raise ValueError("Backend or speech mismatch")
     if (observed["n_ctx"], observed["n_batch"], observed["n_ubatch"], observed["kv"]) != (
